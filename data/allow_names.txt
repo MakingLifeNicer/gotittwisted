@@ -1,0 +1,5 @@
+# Never blocked, whatever the rules in names.txt say: help services and sports scores.
+(^|\.)(flashscore|livescore|365scores|aiscore|sofascore)\.
+(not|dont|stop|stopping|quit|quitting|problem|responsible|anti|end|ending|safer|compulsive|pathological|beat|beating|leave|against|over|freefrom|without|no)-?gambl
+gambl(e|ing)-?(help|aware|therapy|addict|support|recover|commission|care|free|less|harm|counsel|hotline|disorder|research)
+1-?800-?gambler

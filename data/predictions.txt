@@ -1,0 +1,7 @@
+# Blocked only when "Also block prediction markets" is ticked.
+polymarket.com
+polymarket.us
+kalshi.com
+predictit.org
+manifold.markets
+limitless.exchange

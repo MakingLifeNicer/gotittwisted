@@ -1,0 +1,51 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Give, Not Gamble" Width="940" Height="640" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+ FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" Foreground="#16302A" Background="#FFFFFF" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Rectangle Margin="-3" StrokeThickness="2" Stroke="#F4B63F" RadiusX="9" RadiusY="9"/></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Main" TargetType="Button">
+   <Setter Property="Background" Value="#F4B63F"/><Setter Property="Foreground" Value="#16302A"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="16"/><Setter Property="Height" Value="50"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" CornerRadius="8" Background="{TemplateBinding Background}" Padding="16,0"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.9"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Give" TargetType="Button" BasedOn="{StaticResource Main}"><Setter Property="Background" Value="#16453A"/><Setter Property="Foreground" Value="#FFFFFF"/><Setter Property="FontSize" Value="14"/><Setter Property="Height" Value="38"/><Setter Property="MinWidth" Value="108"/></Style>
+  <Style x:Key="Link" TargetType="Button"><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><TextBlock Text="{TemplateBinding Content}" TextDecorations="Underline" Foreground="{TemplateBinding Foreground}"/></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Pill" TargetType="RadioButton"><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#DDEBE5"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Margin" Value="0,0,8,0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Border x:Name="b" CornerRadius="8" BorderBrush="#4B7A6D" BorderThickness="1" Background="Transparent" Padding="12,8"><ContentPresenter HorizontalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="#FFFFFF"/><Setter TargetName="b" Property="BorderBrush" Value="#FFFFFF"/><Setter Property="Foreground" Value="#16302A"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Field" TargetType="TextBox"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="b" CornerRadius="8" BorderBrush="#AFC4BC" BorderThickness="1" Background="#FFFFFF" Padding="10,6"><ScrollViewer x:Name="PART_ContentHost"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#16453A"/><Setter TargetName="b" Property="BorderThickness" Value="2"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+ </Window.Resources>
+ <Grid Background="#FFFFFF">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="430"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Background="#16453A">
+   <DockPanel Margin="36,32,36,28" LastChildFill="False">
+    <TextBlock DockPanel.Dock="Top" Text="Give, Not Gamble" Foreground="#F4B63F" FontSize="16" FontWeight="SemiBold"/>
+    <TextBlock DockPanel.Dock="Top" x:Name="Status" Text="Close every casino at once." Foreground="#FFFFFF" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="38" FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="46" LineStackingStrategy="BlockLineHeight" Margin="0,44,0,0"/>
+    <TextBlock DockPanel.Dock="Top" x:Name="Detail" Foreground="#DDEBE5" TextWrapping="Wrap" LineHeight="22" Margin="0,14,0,0"/>
+    <StackPanel DockPanel.Dock="Bottom">
+     <TextBlock x:Name="PeriodLabel" Text="Keep me blocked for" Foreground="#FFFFFF" FontWeight="SemiBold" Margin="0,0,0,10"/>
+     <StackPanel Orientation="Horizontal" x:Name="Periods">
+      <RadioButton Style="{StaticResource Pill}" Content="1 week" Tag="7"/><RadioButton Style="{StaticResource Pill}" Content="1 month" Tag="30" IsChecked="True"/><RadioButton Style="{StaticResource Pill}" Content="6 months" Tag="182"/><RadioButton Style="{StaticResource Pill}" Content="1 year" Tag="365" Margin="0"/>
+     </StackPanel>
+     <CheckBox x:Name="Predictions" Foreground="#DDEBE5" Margin="0,18,0,0" Content="Also block prediction markets"/>
+     <Button x:Name="Block" Style="{StaticResource Main}" Content="Block gambling sites" Margin="0,20,0,0"/>
+     <Button x:Name="Remove" Style="{StaticResource Link}" Foreground="#DDEBE5" Content="Remove the block" HorizontalAlignment="Left" Margin="0,14,0,0" Visibility="Collapsed"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <DockPanel Grid.Column="1" Margin="36,32,36,28" LastChildFill="False">
+   <TextBlock DockPanel.Dock="Top" Text="Give the bet away instead" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="24" FontWeight="SemiBold"/>
+   <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,16,0,6"><TextBlock Text="I was about to bet" VerticalAlignment="Center"/><TextBox x:Name="Amount" Style="{StaticResource Field}" Width="90" Height="36" Margin="10,0,0,0" Text="20" MaxLength="7" AutomationProperties.Name="Amount you were about to bet"/></StackPanel>
+   <StackPanel DockPanel.Dock="Top" x:Name="Charities"/>
+   <StackPanel DockPanel.Dock="Bottom">
+    <Border Background="#EDF3F0" CornerRadius="10" Padding="20,16">
+     <StackPanel>
+      <TextBlock x:Name="Kept" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      <StackPanel Orientation="Horizontal" Margin="0,10,0,0"><TextBlock Text="In a usual week I gambled" VerticalAlignment="Center"/><TextBox x:Name="Weekly" Style="{StaticResource Field}" Width="90" Height="36" Margin="10,0,0,0" MaxLength="7" AutomationProperties.Name="Amount gambled in a usual week"/></StackPanel>
+     </StackPanel>
+    </Border>
+    <StackPanel Orientation="Horizontal" Margin="0,18,0,0"><TextBlock Text="Need to talk? "/><Button x:Name="Help" Style="{StaticResource Link}" Foreground="#16453A" Content="Free help in any country"/></StackPanel>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</Window>

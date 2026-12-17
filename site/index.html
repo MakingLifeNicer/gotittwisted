@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give, Not Gamble</title>
+<meta name="description" content="A free Windows app that blocks gambling sites in your browsers and points the money somewhere good.">
+<meta property="og:title" content="Give, Not Gamble">
+<meta property="og:description" content="A free Windows app that blocks gambling sites and points the money somewhere good.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="__SITE__/app.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+/* Layout: deep green opening with the real app window crossing into the white page; everything else is plain reading width. */
+:root{--pine:#16453a;--ink:#16302a;--quiet:#4a635b;--mist:#edf3f0;--line:#c9d8d2;--coin:#f4b63f;--stop:#a3341f;
+ --display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color-scheme:light}
+@font-face{font-family:"Bricolage Grotesque";src:url(bricolage.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--coin);outline-offset:3px;border-radius:6px}
+h1,h2{font-family:var(--display);font-weight:650;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,6.4vw,4.4rem)}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+p{margin:0}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.top{background:var(--pine);color:#fff;padding:28px 0 190px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.name{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:650;font-size:1.15rem;color:var(--coin)}
+.name img{width:36px;height:36px}
+.lead{display:grid;gap:22px;max-width:680px;padding-top:72px}
+.lead p{font-size:1.2rem;color:#dcebe4;max-width:34em}
+.get{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.btn{display:inline-block;background:var(--coin);color:var(--ink);font-weight:650;text-decoration:none;padding:15px 26px;border-radius:10px;border:0;font-size:1.05rem;font-family:inherit;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.small{font-size:.95rem;color:#dcebe4}
+.shot{display:block;width:100%;height:auto;margin-top:-140px;border-radius:12px;box-shadow:0 24px 60px -18px rgba(12,40,32,.45);background:#fff}
+main{display:grid;gap:88px;padding:88px 0 96px}
+.read{display:grid;gap:18px;max-width:680px;align-content:start}
+.check{background:var(--mist);border-radius:14px;padding:clamp(24px,5vw,44px);display:grid;gap:18px}
+.check form{display:flex;gap:12px;flex-wrap:wrap}
+.check input{flex:1 1 260px;min-width:0;font:inherit;font-size:1.1rem;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.check .btn{background:var(--pine);color:#fff}
+#answer{font-family:var(--display);font-size:1.35rem;font-weight:600;min-height:1.6em;overflow-wrap:anywhere}
+#answer.no{color:var(--stop)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;align-content:start}
+.two li{padding-top:14px;border-top:1px solid var(--line)}
+.give li{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
+.give span{color:var(--quiet)}
+ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--quiet);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="bar"><div class="name"><img src="icon.png" alt="">Give, Not Gamble</div><a class="small" href="https://github.com/__REPO__">Source code</a></div>
+ <div class="lead">
+  <h1>Block the casinos. Give the bet away.</h1>
+  <p>A free Windows app. One click closes gambling sites in your browsers for as long as you choose, and one more opens a charity where the money can do some good.</p>
+  <div class="get"><a class="btn" href="https://github.com/__REPO__/releases/latest/download/GiveNotGamble.exe">Download for Windows</a><span class="small">Windows 10 and 11. No account, no ads, nothing to install.</span></div>
+ </div>
+</div></header>
+<div class="wrap"><img class="shot" src="app.webp" width="1872" height="1226" alt="The app window: choose how long to stay blocked on the left, give the bet away on the right."></div>
+<main class="wrap">
+ <section class="check" aria-labelledby="try">
+  <h2 id="try">Would it stop this site?</h2>
+  <p>Type an address. This box runs the same rules as the app, and nothing you type leaves this page.</p>
+  <form id="f"><input id="site" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Site address" value="lucky-casino-77.com"><button class="btn" type="submit">Check</button></form>
+  <p id="answer" role="status"></p>
+ </section>
+ <section class="two">
+  <div class="read"><h2>What it does</h2><ul>
+   <li>Blocks over 8,000 of the most visited gambling sites by name.</li>
+   <li>Blocks new ones too, when the address has casino, slot or betting words in it.</li>
+   <li>Works in Chrome, Edge, Brave, Vivaldi and Firefox.</li>
+   <li>Runs for a week, a month, six months or a year. You can add time. The app won't take it off early.</li>
+   <li>Counts what you didn't gamble.</li></ul></div>
+  <div class="read"><h2>What it can't do</h2><ul>
+   <li>It can't catch everything. It stops about 70% of the 750,000 gambling addresses on public lists, including the popular ones. Most of the rest are throwaway copies.</li>
+   <li>Opera ignores the name rules, and its built-in VPN can go around the list.</li>
+   <li>It covers this computer only. Your phone needs its own blocker.</li>
+   <li>Someone determined, with administrator rights, can undo it. It buys you time, and that's often enough.</li>
+   <li>A few harmless poker, betting or lottery news sites get blocked as well.</li></ul></div>
+ </section>
+ <section class="read give"><h2>Where the money can go</h2>
+  <p>The app opens the charity's own page. It never handles your money, and nobody here gets a share. None of these charities are partners.</p>
+  <ul>
+   <li><a href="https://www.givedirectly.org/donate/">GiveDirectly</a><span>Sends cash to people living in poverty</span></li>
+   <li><a href="https://www.againstmalaria.com/donation.aspx">Against Malaria Foundation</a><span>Buys nets that protect families</span></li>
+   <li><a href="https://gordonmoody.org.uk/">Gordon Moody</a><span>Treats people harmed by gambling</span></li></ul></section>
+ <section class="read"><h2>The first time you open it</h2>
+  <ol><li>Windows may say it doesn't recognise the app, because it has no paid certificate. Choose "More info", then "Run anyway".</li>
+   <li>Windows asks for permission, because the block covers the whole computer. Choose "Yes".</li>
+   <li>Pick a length, press "Block gambling sites", then close and reopen your browsers.</li></ol>
+  <p>You don't have to take it on trust: <a href="https://github.com/__REPO__">all the code is public</a>, and each release is built and tested in the open on GitHub.</p></section>
+ <section class="read"><h2>Blocking is one step</h2>
+  <p><a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> gives free support online, in any country. <a href="https://gamblersanonymous.org/">Gamblers Anonymous</a> has meetings in many places. <a href="https://betblocker.org/">BetBlocker</a> is a charity with free blockers for phones too. Many banks can also block gambling payments if you ask.</p></section>
+</main>
+<footer><div class="wrap"><span>Free and open source, GPL-3.0</span><a href="https://github.com/__REPO__/issues">Report a missed or wrongly blocked site</a></div></footer>
+<script src="rules.js"></script>
+<script>
+(function(){
+ var f=document.getElementById('f'),i=document.getElementById('site'),a=document.getElementById('answer');
+ function run(){
+  var h=i.value.trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/[\/?#:].*$/,'');
+  if(!/^[^\s.]+(\.[^\s.]+)+$/.test(h)){a.className='';a.textContent='Type a full address, like example.com.';return}
+  var stop=FindProxyForURL('',h)!=='DIRECT';
+  a.className=stop?'no':'';a.textContent=stop?h+' is blocked.':h+' stays open.';
+ }
+ f.addEventListener('submit',function(e){e.preventDefault();run()});run();
+})();
+</script>
+</body>
+</html>

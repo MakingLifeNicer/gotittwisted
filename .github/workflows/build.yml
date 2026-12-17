@@ -1,0 +1,55 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: powershell
+        run: ./build.ps1 -Test; ./build.ps1
+      - name: Test on a scratch copy
+        shell: powershell
+        run: ./tests/test.ps1
+      - name: Test for real in Chrome and Edge
+        shell: powershell
+        run: ./tests/real.ps1
+      - name: Make the website
+        shell: bash
+        run: |
+          ./dist/GiveNotGamble.test.exe "-pac:rules.js"
+          cp -r site _site && mv rules.js _site/rules.js
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr 'A-Z' 'a-z')
+          if [ -f _site/CNAME ]; then url="https://$(cat _site/CNAME)"; else url="https://$owner.github.io/${GITHUB_REPOSITORY#*/}"; fi
+          sed -i "s|__REPO__|$GITHUB_REPOSITORY|g; s|__SITE__|$url|g" _site/index.html
+          (cd dist && sha256sum GiveNotGamble.exe > GiveNotGamble.exe.sha256)
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: "dist/GiveNotGamble.exe*" }
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with: { path: _site }
+  site:
+    needs: app
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
+  release:
+    needs: app
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: app }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "$GITHUB_REF_NAME" GiveNotGamble.exe GiveNotGamble.exe.sha256 --repo "$GITHUB_REPOSITORY" --title "Give, Not Gamble ${GITHUB_REF_NAME#v}" --notes "Built and tested by GitHub Actions from this tag. The .sha256 file holds the checksum."
