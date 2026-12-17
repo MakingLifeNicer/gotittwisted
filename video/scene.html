@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Homepage video</title><style>
+/* A fixed 1600x900 stage. render(t) draws any moment, so every frame is exact. Colours: change these four to re-brand. */
+:root{--bg:#262f5e;--bg2:#141932;--text:#fff;--accent:#ffcf70}
+@font-face{font-family:Brico;src:url(../site/bricolage.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0}body{width:1600px;height:900px;overflow:hidden;background:var(--bg);font-family:"Segoe UI",sans-serif}
+#stage{position:relative;width:1600px;height:900px;overflow:hidden;background:radial-gradient(1200px 800px at 50% 38%,var(--bg),var(--bg2))}
+#world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#win{position:absolute;left:160px;top:80px;width:1280px;height:740px;border-radius:14px;overflow:hidden;background:#202124;box-shadow:0 50px 110px -20px #0009,0 0 0 1px #ffffff14}
+.tabs{height:46px;background:#131416;position:relative}.tab{position:absolute;left:12px;top:8px;width:250px;height:38px;border-radius:11px 11px 0 0;background:#35363a;color:#e8eaed;font-size:14px;line-height:38px;padding:0 14px 0 40px;white-space:nowrap;overflow:hidden}
+.ctl{position:absolute;right:0;top:0;height:46px;display:flex}.ctl svg{width:46px;height:46px;stroke:#c4c7cc;stroke-width:1.1;fill:none}
+#spin,#glyph{position:absolute;left:14px;top:11px;width:16px;height:16px}#spin{border-radius:50%;border:2px solid #8ab4f8;border-right-color:transparent}
+.bar{height:52px;background:#35363a;position:relative}.bar svg{position:absolute;top:14px;width:24px;height:24px;stroke:#c4c7cc;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#omni{position:absolute;left:136px;top:7px;width:1020px;height:38px;border-radius:19px;background:#202124;color:#e8eaed;font-size:17px;line-height:36px;padding-left:20px;white-space:pre;border:2px solid transparent}
+#sel{background:#3f6fb8}#caret{display:inline-block;width:2px;height:21px;background:#8ab4f8;vertical-align:-4px;margin-left:1px}#hint{color:#9aa0a6}
+#page{position:absolute;left:0;right:0;top:98px;bottom:0;background:#202124}
+#err{position:absolute;left:340px;top:92px;color:#9aa0a6;font-size:17px;line-height:1.5}
+#err h1{font-size:27px;font-weight:600;margin:44px 0 12px}#err ul{margin:0 0 18px;padding-left:42px}#err li{line-height:1.6}#err b{font-weight:400;color:#8ab4f8}#err code{font:13.5px "Segoe UI"}
+#cur{position:absolute;left:0;top:0;width:30px;height:30px;z-index:5;filter:drop-shadow(0 2px 3px #0008)}#ring{position:absolute;width:56px;height:56px;margin:-28px;border-radius:50%;border:3px solid var(--accent);z-index:4}
+#cap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--text)}
+#cap h2{font:650 124px/1.06 Brico;letter-spacing:-.03em}#cap h2 span{display:inline-block;overflow:hidden;padding:0 .1em .12em;margin:0 -.1em -.12em;vertical-align:top}#cap h2 i{display:inline-block;font-style:normal}
+#cap p{font:500 36px/1.3 Brico;color:#c9cfea;margin-top:24px}#veil{position:absolute;inset:0;background:radial-gradient(1200px 800px at 50% 38%,var(--bg),var(--bg2))}
+</style></head><body><div id="stage"><div id="world"><div id="win">
+<div class="tabs"><div class="tab"><div id="spin"></div><svg id="glyph" viewBox="0 0 16 16" fill="none" stroke="#9aa0a6" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c4 4 4 8.600 0 12.600M8 1.700c-4 4-4 8.600 0 12.600"/></svg><span id="tt"></span></div>
+<div class="ctl"><svg viewBox="0 0 46 46"><path d="M18 23h10"/></svg><svg viewBox="0 0 46 46"><path d="M18 18h10v10H18z"/></svg><svg viewBox="0 0 46 46"><path d="M18 18l10 10M28 18L18 28"/></svg></div></div>
+<div class="bar"><svg style="left:16px" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg style="left:54px;opacity:.4" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg id="rel" style="left:94px" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.050-4.950L19 9M19 4v5h-5"/></svg><div id="omni"><span id="hint">Search or type an address</span><span id="sel"></span><span id="caret"></span></div></div>
+<div id="page"><div id="err"><svg id="sad" width="38" height="47" viewBox="0 0 12 15" shape-rendering="crispEdges" fill="#9aa0a6"><path d="M0 0h9v1H1v13h10V4h1v11H0zM8 1h1v3h3v1H8zM9 1h1v1H9zM10 2h1v1h-1zM11 3h1v1h-1zM3 4h1v2H3zM8 6h1v1H8zM4 9h4v1H4zM3 10h1v1H3zM8 10h1v1H8z"/></svg>
+<h1>No internet</h1><p>There is something wrong with the proxy server, or the address is incorrect.</p><p style="margin-top:18px">Try:</p><ul><li>Contacting the system admin</li><li><b>Checking the proxy address</b></li><li><b>Running Windows Network Diagnostics</b></li></ul><code>ERR_PROXY_CONNECTION_FAILED</code></div></div>
+</div><div id="ring"></div><svg id="cur" viewBox="0 0 30 30"><path d="M4 2v21l5.200-4.700 3.500 8 3.900-1.700-3.500-7.800H20z" fill="#fff" stroke="#111" stroke-width="1.400" stroke-linejoin="round"/></svg></div>
+<div id="cap"><h2><span><i>Don't</i></span> <span><i>get</i></span> <span><i>it</i></span> <span><i>twisted.</i></span></h2><p>Gambling sites, closed for as long as you choose.</p></div><div id="veil"></div></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k;
+const io=x=>x<.5?16*x**5:1-((-2*x+2)**5)/2,out=x=>1-(1-x)**4,seg=(t,a,b,e=io)=>e(cl((t-a)/(b-a)));
+const DUR=13,A='lucky-casino-77.com',B='night-slots-777.com';
+// Uneven typing rhythm, fixed so every render is identical.
+function beat(s,t0,t1){let w=[...s].map((c,i)=>(c==='-'||c==='.'?1.7:1)+((i*37)%7)/9),sum=w.reduce((a,b)=>a+b),k=0;return w.map(x=>(k+=x,t0+(t1-t0)*k/sum))}
+const TA=beat(A,1.8,3.35),TB=beat(B,7.55,8.45),typed=(s,T,t)=>s.slice(0,T.filter(x=>x<=t).length);
+const CAM=[[0,800,450,1],[1.15,800,450,1],[2.05,560,262,1.95],[3.5,580,262,2.02],[4.55,800,440,1.2],[9.9,760,425,1.32]];
+const CUR=[[0,1180,700],[.75,1180,700],[1.5,520,154],[3.7,520,154],[4.5,900,600],[5.45,900,600],[6.1,264,156],[6.6,264,156],[7.2,560,154],[8.6,560,154],[9.3,1000,640]];
+function track(K,t){let i=K.findIndex(k=>k[0]>t);if(i<0)return K.at(-1).slice(1);if(!i)return K[0].slice(1);const a=K[i-1],b=K[i],k=io((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>mix(v,b[j+1],k))}
+const CLICKS=[1.5,6.15,7.25],LOADS=[[3.6,4.35],[6.2,6.8],[8.6,9.05]];
+window.DUR=DUR;window.render=t=>{
+ const en=seg(t,.1,1.15,out),ex=seg(t,10.0,10.9);
+ let [x,y,z]=track(CAM,t);z*=mix(.94,1,en)*mix(1,.8,ex);
+ $('world').style.transform=`translate(${800-x*z}px,${450-y*z+(1-en)*980+ex*60}px) scale(${z})`;
+ $('world').style.opacity=1-seg(t,10.0,10.7)*.88;$('world').style.filter=ex>0?`blur(${ex*10}px)`:'none';
+ const [cx,cy]=track(CUR,t);let press=0,ring=0,rs=1;for(const c of CLICKS){press=Math.max(press,1-Math.abs(t-c)/.12);const k=(t-c)/.5;if(k>=0&&k<=1){ring=1-k;rs=mix(.3,1.15,out(k))}}
+ $('cur').style.transform=`translate(${cx-4}px,${cy-2}px) scale(${1-.16*cl(press)})`;const r=$('ring').style;r.left=cx+'px';r.top=cy+'px';r.opacity=ring;r.transform=`scale(${rs})`;
+ const load=LOADS.find(l=>t>=l[0]&&t<l[1]),shown=!load&&t>=LOADS[0][1];
+ $('spin').style.display=load?'block':'none';$('glyph').style.display=load?'none':'block';$('spin').style.transform=`rotate(${t*560}deg)`;
+ const second=t>=7.5,txt=second?typed(B,TB,t):typed(A,TA,t),focus=(t>=1.5&&t<3.6)||(t>=7.25&&t<8.6),sel=t>=7.25&&t<7.5;
+ $('sel').textContent=txt;$('sel').style.background=sel?'#3f6fb8':'none';$('hint').style.display=txt||focus?'none':'inline';
+ const busy=(t>1.8&&t<3.4)||(t>7.5&&t<8.5);$('caret').style.display=focus&&!sel&&(busy||(t*1.9%1)<.55)?'inline-block':'none';$('omni').style.borderColor=focus?'#8ab4f8':'transparent';
+ $('tt').textContent=t<3.6?'New Tab':t<8.6?A:B;$('err').style.display=shown?'block':'none';
+ const since=shown?t-LOADS.filter(l=>l[1]<=t).at(-1)[1]:0;$('err').style.opacity=cl(since/.14);
+ [...document.querySelectorAll('#cap i')].forEach((e,i)=>e.style.transform=`translateY(${(1-seg(t,10.25+i*.1,11.0+i*.1,out))*115}%)`);
+ $('cap').style.visibility=t>10.2?'visible':'hidden';const p=document.querySelector('#cap p').style,k=seg(t,11.0,11.6,out);p.opacity=k;p.transform=`translateY(${(1-k)*18}px)`;
+ $('veil').style.opacity=seg(t,12.6,13);
+};render(0);
+if(new URLSearchParams(location.search).has('play')){const s=performance.now();(function f(n){render(((n-s)/1000)%DUR);requestAnimationFrame(f)})(s)}
+</script></body></html>

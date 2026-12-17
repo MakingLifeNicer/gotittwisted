@@ -1,16 +1,20 @@
-# Give, Not Gamble
+# Got It Twisted
 
-A free Windows app that blocks gambling sites in your browsers and points the money somewhere good.
+A free Windows app that blocks gambling sites in your browsers, for a week or for good, and helps you keep the money.
 
 ![The app window](site/app.png)
 
-**[Download GiveNotGamble.exe](../../releases/latest/download/GiveNotGamble.exe)** for Windows 10 and 11. Nothing to install.
+**[Download GotItTwisted.exe](../../releases/latest/download/GotItTwisted.exe)** for Windows 10 and 11. Nothing to install.
 
 1. Open the file. Windows may say it doesn't recognise the app, because it has no paid certificate: choose **More info**, then **Run anyway**.
 2. Windows asks for permission, because the block covers the whole computer. Choose **Yes**.
 3. Pick a length and press **Block gambling sites**. Then close and reopen your browsers.
 
-You can add time later. The app won't take the block off before the date you chose.
+"For good" is the recommended choice. It has no end date, and the app never offers to take it off. With any other length you can add time, but the app won't take the block off early.
+
+To make it stronger, use a Windows account without administrator rights, and let someone you trust keep the administrator password.
+
+Used version 1.0.0, when it was called Give, Not Gamble? Open the new app once. It takes over your block and keeps your date.
 
 ## What it blocks
 
@@ -23,7 +27,7 @@ You can add time later. The app won't take the block off before the date you cho
 - It covers about 70% of the 750,000 gambling addresses on public lists. The popular ones are in; most of the rest are throwaway copies.
 - Opera ignores the name rules, and its built-in VPN can go around the list.
 - It covers this computer only, not your phone.
-- Someone determined, with administrator rights, can undo it.
+- Someone determined, with administrator rights, can undo it, even when it's set to "for good".
 - Some harmless sites about poker, betting or lotteries are blocked too. [Tell us](../../issues) about wrong ones.
 
 ## What it changes on your computer
@@ -32,13 +36,23 @@ You can add time later. The app won't take the block off before the date you cho
 |---|---|
 | `HKLM\SOFTWARE\Policies`, for Chrome, Edge, Brave, Vivaldi, Chromium and Firefox | A proxy rule that sends gambling addresses to a dead end and leaves everything else alone. Your browser will say it is "managed". |
 | `C:\Windows\System32\drivers\etc\hosts` | A marked section with the list of sites |
-| `HKLM\SOFTWARE\GiveNotGamble` | Your dates and the weekly amount you typed |
+| `HKLM\SOFTWARE\GotItTwisted` | Your dates and the weekly amount you typed |
 
-It doesn't run in the background, connect to the internet or collect anything. If a browser already has a proxy rule from an employer or another blocker, the app leaves that browser alone and tells you. When your time is over, **Remove the block** takes out only what the app added.
+It doesn't run in the background, connect to the internet or collect anything. If a browser already has a proxy rule from an employer or another blocker, the app leaves that browser alone and tells you. When your time is over, **Remove the block** takes out only what the app added. A block set to "for good" never gets that button.
 
-## Giving
+## The money you didn't bet
 
-The buttons open the charities' own pages. The app never handles money, nobody here gets a share, and the charities are not partners.
+The app suggests better places for it: what you owe, a bill, savings, or someone you trust. It never handles money. "Wait 20 minutes" starts a timer for when the urge hits.
+
+## Make sure it's the real one
+
+Only download it from this GitHub project or [gotittwisted.com](https://gotittwisted.com/). It's free, and it never asks for passwords, bank details or secret wallet words. Nobody from here will message you offering to win back lost money. Every release comes with a `.sha256` file. To check your download, run this and compare the two:
+
+```powershell
+Get-FileHash .\GotItTwisted.exe
+```
+
+The licence lets anyone copy and change the code. It doesn't cover the name Got It Twisted or the house logo, so please give your own version a different name and logo.
 
 ## Get support
 
@@ -50,7 +64,7 @@ Blocking is one step. [Gambling Therapy](https://www.gamblingtherapy.org/) gives
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-This uses the C# compiler that ships with Windows. `build.ps1 -Test` and then `tests\test.ps1` run the tests against a scratch copy (needs Node.js). `tools/build_lists.py` rebuilds the site list.
+This uses the C# compiler that ships with Windows. `build.ps1 -Test` and then `tests\test.ps1` run the tests against a scratch copy (needs Node.js). `tools/build_lists.py` rebuilds the site list, and `video/render.py` rebuilds the homepage video.
 
 ## Credits and licence
 

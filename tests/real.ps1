@@ -1,7 +1,7 @@
 # Installs the real block and checks it in real browsers. For throwaway machines (GitHub Actions) only.
 if ($env:GITHUB_ACTIONS -ne 'true') { throw 'This changes the real computer. It only runs on GitHub Actions.' }
 $ErrorActionPreference = 'Stop'; $fails = 0
-$exe = "$PSScriptRoot\..\dist\GiveNotGamble.exe"; $hosts = "$env:SystemRoot\System32\drivers\etc\hosts"; $before = (Get-FileHash $hosts).Hash
+$exe = "$PSScriptRoot\..\dist\GotItTwisted.exe"; $hosts = "$env:SystemRoot\System32\drivers\etc\hosts"; $before = (Get-FileHash $hosts).Hash
 function Check($n, $ok) { if ($ok) { "ok    $n" } else { "FAIL  $n"; $script:fails++ } }
 function App($a) { (Start-Process $exe -ArgumentList ($a + "/out:$env:TEMP\o.txt") -PassThru -Wait).ExitCode; Get-Content "$env:TEMP\o.txt" | Out-Host }
 $browsers = @{ Chrome = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"; Edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" }

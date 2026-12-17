@@ -5,7 +5,7 @@ const pred = process.argv[3] === 'predictions';
 const blocked = `betpandacasino.io www.betpandacasino.io BETPANDA.IO stake.com www.stake.com shuffle.com bet365.com roobet.com
  bc.game draftkings.com newbrand-casino77.xyz foo.bet pokerstars.com bet365.com. ${pred ? 'polymarket.com kalshi.com' : ''}`.trim().split(/\s+/);
 const open = `www.google.com github.com youtube.com reddit.com alphabet.com tibet.net mistake.com between.com unsloth.ai innersloth.com
- givenotgamble.com www.givenotgamble.com gamblingtherapy.org www.gamblersanonymous.org 1800gambler.net ncpgambling.org gamban.com betblocker.org
+ gotittwisted.com gamblingtherapy.org www.gamblersanonymous.org 1800gambler.net ncpgambling.org gamban.com betblocker.org
  gamstop.co.uk gordonmoody.org.uk responsiblegambling.org stopgambling.org givedirectly.org againstmalaria.com localhost
  ${pred ? '' : 'polymarket.com clob.polymarket.com kalshi.com'}`.trim().split(/\s+/);
 const bad = [...blocked.filter(h => F('', h) === 'DIRECT').map(h => 'should be blocked: ' + h), ...open.filter(h => F('', h) !== 'DIRECT').map(h => 'should be open: ' + h)];

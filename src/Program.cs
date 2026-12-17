@@ -1,4 +1,4 @@
-// Give, Not Gamble. GPL-3.0. The window and the command line; Engine.cs does the work.
+// Got It Twisted. GPL-3.0. The window and the command line; Engine.cs does the work.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -11,12 +11,12 @@ using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-[assembly: AssemblyTitle("Give, Not Gamble")]
-[assembly: AssemblyProduct("Give, Not Gamble")]
-[assembly: AssemblyDescription("Blocks gambling sites and points the money somewhere good")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyTitle("Got It Twisted")]
+[assembly: AssemblyProduct("Got It Twisted")]
+[assembly: AssemblyDescription("Blocks gambling sites and helps you keep the money")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
-namespace GiveNotGamble
+namespace GotItTwisted
 {
     static class Program
     {
@@ -36,7 +36,8 @@ namespace GiveNotGamble
                 if (opt.ContainsKey("block"))
                 {
                     int days;
-                    if (!int.TryParse(opt["block"], out days) || days < 0 || days > 1830) throw new ArgumentException("Use /block:DAYS, 0 to 1830.");
+                    if (opt["block"].ToLowerInvariant() == "forever") days = Engine.ForGood;
+                    else if (!int.TryParse(opt["block"], out days) || days < 0 || days > 1830) throw new ArgumentException("Use /block:DAYS (0 to 1830) or /block:forever.");
                     return Log(opt, e.Block(days, opt.ContainsKey("predictions")));
                 }
                 if (opt.ContainsKey("unblock")) return Log(opt, e.Unblock());
@@ -49,7 +50,7 @@ namespace GiveNotGamble
             catch (Exception x)
             {
                 if (opt.ContainsKey("out")) File.WriteAllText(opt["out"], "ERROR " + x.Message + "\r\n");
-                else MessageBox.Show(x.Message, "Give, Not Gamble", MessageBoxButton.OK, MessageBoxImage.Warning);
+                else MessageBox.Show(x.Message, "Got It Twisted", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return 1;
             }
         }
@@ -63,7 +64,7 @@ namespace GiveNotGamble
         static Engine MakeEngine(Dictionary<string, string> opt)
         {
 #if TEST
-            return new Engine(Microsoft.Win32.Registry.CurrentUser, @"Software\GiveNotGambleTest\", opt["hosts"]);
+            return new Engine(Microsoft.Win32.Registry.CurrentUser, @"Software\GotItTwistedTest\", opt["hosts"]);
 #else
             return new Engine();
 #endif
@@ -75,16 +76,29 @@ namespace GiveNotGamble
         public readonly Window Window;
         readonly Engine engine;
 
-        static readonly string[,] Charities = {
-            { "GiveDirectly", "Sends cash to people living in poverty", "https://www.givedirectly.org/donate/" },
-            { "Against Malaria Foundation", "Buys nets that protect families", "https://www.againstmalaria.com/donation.aspx" },
-            { "Gordon Moody", "Treats people harmed by gambling", "https://gordonmoody.org.uk/" } };
+        // {0} is the amount the person typed, or "it".
+        static readonly string[,] Ideas = {
+            { "Pay {0} off what you owe", "A card, a loan, or someone you borrowed from" },
+            { "Send {0} to someone you trust", "Ask them to hold it until next month" },
+            { "Lock {0} in savings", "Pick an account that makes you wait to take it out" },
+            { "Spend {0} on something you need", "Groceries, fuel, or a bill before it's due" } };
+        System.Windows.Threading.DispatcherTimer timer;
 
         public MainUi(Engine e)
         {
             engine = e;
             using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("Window.xaml")) Window = (Window)XamlReader.Load(s);
-            for (int i = 0; i < Charities.GetLength(0); i++) AddCharity(Charities[i, 0], Charities[i, 1], Charities[i, 2]);
+            for (int i = 0; i < Ideas.GetLength(0); i++) AddIdea(Ideas[i, 1]);
+            // Hover shows the note by itself. This adds keyboard focus and a click.
+            var info = F<Button>("PredictionsInfo"); var tip = (ToolTip)info.ToolTip;
+            System.Windows.Automation.AutomationProperties.SetHelpText(info, ((TextBlock)tip.Content).Text);
+            tip.PlacementTarget = info;
+            info.GotKeyboardFocus += delegate { tip.IsOpen = true; };
+            info.LostKeyboardFocus += delegate { tip.IsOpen = false; };
+            info.MouseLeave += delegate { tip.IsOpen = false; };
+            info.Click += delegate { tip.IsOpen = true; };
+            F<Button>("Wait").Click += delegate { StartWait(); };
+            F<Button>("More").Click += delegate { Open("https://gotittwisted.com/#money"); };
             F<TextBox>("Amount").TextChanged += delegate { Refresh(); };
             var weekly = F<TextBox>("Weekly");
             weekly.Text = engine.Active && engine.Weekly > 0 ? engine.Weekly.ToString("0.##") : "";
@@ -106,25 +120,36 @@ namespace GiveNotGamble
         // Explorer opens the link, so the browser does not inherit administrator rights.
         static void Open(string url) { Process.Start("explorer.exe", "\"" + url + "\""); }
 
-        void AddCharity(string name, string what, string url)
+        void AddIdea(string how)
         {
-            var row = new DockPanel { Margin = new Thickness(0, 14, 0, 0) };
-            var give = new Button { Style = (Style)Window.FindResource("Give"), Tag = name, VerticalAlignment = VerticalAlignment.Center };
-            give.Click += delegate { Open(url); };
-            System.Windows.Automation.AutomationProperties.SetName(give, "Give to " + name);
-            DockPanel.SetDock(give, Dock.Right);
-            var text = new StackPanel { Margin = new Thickness(0, 0, 12, 0) };
-            text.Children.Add(new TextBlock { Text = name, FontWeight = FontWeights.SemiBold, FontSize = 15 });
-            text.Children.Add(new TextBlock { Text = what, Foreground = new SolidColorBrush(Color.FromRgb(0x4A, 0x63, 0x5B)), TextWrapping = TextWrapping.Wrap });
-            row.Children.Add(give); row.Children.Add(text);
-            F<StackPanel>("Charities").Children.Add(row);
+            var row = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };
+            row.Children.Add(new TextBlock { FontWeight = FontWeights.SemiBold, FontSize = 15 });
+            row.Children.Add(new TextBlock { Text = how, Foreground = new SolidColorBrush(Color.FromRgb(0x55, 0x5D, 0x80)), TextWrapping = TextWrapping.Wrap });
+            F<StackPanel>("Ideas").Children.Add(row);
+        }
+
+        void StartWait()
+        {
+            DateTime end = DateTime.UtcNow.AddMinutes(20);
+            var text = F<TextBlock>("WaitText"); var button = F<Button>("Wait");
+            if (timer != null) timer.Stop();
+            timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+            EventHandler tick = delegate
+            {
+                TimeSpan left = end - DateTime.UtcNow;
+                if (left > TimeSpan.Zero) { text.Text = left.ToString(@"mm\:ss") + " left. Get up, walk, or call someone."; return; }
+                timer.Stop(); button.Content = "Wait 20 minutes";
+                text.Text = "You waited it out. The money is still yours.";
+            };
+            timer.Tick += tick; button.Content = "Start again"; tick(null, null); timer.Start();
         }
 
         void Refresh()
         {
             decimal amount = Number(F<TextBox>("Amount").Text);
-            foreach (DockPanel row in F<StackPanel>("Charities").Children)
-                ((Button)row.Children[0]).Content = amount > 0 ? "Give " + amount.ToString("#,0.##") : "Give";
+            var rows = F<StackPanel>("Ideas").Children;
+            for (int i = 0; i < rows.Count; i++)
+                ((TextBlock)((StackPanel)rows[i]).Children[0]).Text = string.Format(Ideas[i, 0], amount > 0 ? amount.ToString("#,0.##") : "it");
 
             bool on = engine.Active;
             DateTime now = DateTime.UtcNow;
@@ -134,22 +159,29 @@ namespace GiveNotGamble
                 int day = Math.Max(1, (int)(now - (engine.Started ?? now)).TotalDays + 1);
                 bool over = engine.Until.HasValue && now >= engine.Until.Value;
                 F<TextBlock>("Status").Text = "Blocked. Day " + day + ".";
-                F<TextBlock>("Detail").Text = over
+                F<TextBlock>("Detail").Text = engine.Permanent ? "Gambling sites are closed for good on this computer."
+                    : over
                     ? "The time you chose is over. You can keep the block on or remove it."
                     : "Gambling sites stay closed until " + engine.Until.Value.ToLocalTime().ToString("d MMMM yyyy") + ". You can add time, but not take it away.";
                 F<TextBlock>("PeriodLabel").Text = "Add to my block";
-                block.Content = "Add time";
+                block.Content = engine.Permanent ? "Update the block" : "Add time";
+                var hide = engine.Permanent ? Visibility.Collapsed : Visibility.Visible;
+                F<RadioButton>("ForGood").Visibility = hide; F<StackPanel>("Periods").Visibility = hide; F<TextBlock>("PeriodLabel").Visibility = hide;
                 F<Button>("Remove").Visibility = over ? Visibility.Visible : Visibility.Collapsed;
                 if (engine.Predictions) { F<CheckBox>("Predictions").IsChecked = true; F<CheckBox>("Predictions").IsEnabled = false; }
             }
             else
             {
-                F<TextBlock>("Status").Text = "Close every casino you can.";
-                F<TextBlock>("Detail").Text = "Blocks thousands of known gambling sites, and new ones with casino, slot or betting words in their address, in Chrome, Edge, Brave and Firefox.";
+                F<TextBlock>("Status").Text = "Got it twisted? Lock the casinos.";
+                F<TextBlock>("Detail").Text = "Block gambling sites on this computer. Every day you keep the block, a window in your house lights up.";
                 F<TextBlock>("PeriodLabel").Text = "Keep me blocked for";
                 block.Content = "Block gambling sites";
                 F<Button>("Remove").Visibility = Visibility.Collapsed;
             }
+            int lit = on ? Math.Min(30, Math.Max(1, (int)(now - (engine.Started ?? now)).TotalDays + 1)) : 0;
+            var lights = F<System.Windows.Controls.Primitives.UniformGrid>("Lights").Children;
+            for (int i = 0; i < lights.Count; i++)
+                ((System.Windows.Shapes.Rectangle)lights[i]).Fill = new SolidColorBrush(i < lit ? Color.FromRgb(0xFF, 0xCF, 0x70) : Color.FromRgb(0x22, 0x2A, 0x54));
             decimal weekly = Number(F<TextBox>("Weekly").Text);
             double days = on ? Math.Max(0, (now - (engine.Started ?? now)).TotalDays) : 0;
             F<TextBlock>("Kept").Text = weekly == 0 ? "See what you keep by not gambling"
@@ -162,28 +194,33 @@ namespace GiveNotGamble
             int days = 30; string label = "1 month";
             foreach (RadioButton r in F<StackPanel>("Periods").Children)
                 if (r.IsChecked == true) { days = int.Parse((string)r.Tag); label = (string)r.Content; }
-            bool first = !engine.Active;
-            if (MessageBox.Show(Window, (first ? "Block gambling sites on this computer for " + label + "?" : "Add " + label + " to your block?") + "\n\nThis app will not take the block off early.", "Give, Not Gamble", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+            bool first = !engine.Active, forGood = F<RadioButton>("ForGood").IsChecked == true, renew = engine.Permanent;
+            if (forGood) days = Engine.ForGood;
+            if (forGood && !renew)
+            {
+                if (MessageBox.Show(Window, "Block gambling sites on this computer for good?\n\nThere is no end date, and this app will never offer to take the block off. Only do this on a computer that is yours.", "Got It Twisted", MessageBoxButton.OKCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel) != MessageBoxResult.OK) return;
+            }
+            else if (!renew && MessageBox.Show(Window, (first ? "Block gambling sites on this computer for " + label + "?" : "Add " + label + " to your block?") + "\n\nThis app will not take the block off early.", "Got It Twisted", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
             try
             {
                 var report = engine.Block(days, F<CheckBox>("Predictions").IsChecked == true);
                 if (first) engine.Weekly = Number(F<TextBox>("Weekly").Text);
                 Refresh();
-                MessageBox.Show(Window, string.Join("\n", report.ToArray()) + "\n\nClose and reopen your browsers now.", "Give, Not Gamble", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Window, string.Join("\n", report.ToArray()) + "\n\nClose and reopen your browsers now.", "Got It Twisted", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception x) { Fail("The block could not be finished.", x); }
         }
 
         void OnRemove()
         {
-            if (MessageBox.Show(Window, "Remove the block? You can also leave it on, at no cost.", "Give, Not Gamble", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+            if (MessageBox.Show(Window, "Remove the block? You can also leave it on, at no cost.", "Got It Twisted", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
             try { engine.Unblock(); Refresh(); } catch (Exception x) { Fail("The block could not be removed.", x); }
         }
 
         void Fail(string what, Exception x)
         {
             Refresh();
-            MessageBox.Show(Window, what + "\n\n" + x.Message + "\n\nAn antivirus may be protecting the hosts file. Allow this app there and try again.", "Give, Not Gamble", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(Window, what + "\n\n" + x.Message + "\n\nAn antivirus may be protecting the hosts file. Allow this app there and try again.", "Got It Twisted", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         public void Shot(string path)

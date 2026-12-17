@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Give, Not Gamble</title>
-<meta name="description" content="A free Windows app that blocks gambling sites in your browsers and points the money somewhere good.">
-<meta property="og:title" content="Give, Not Gamble">
-<meta property="og:description" content="A free Windows app that blocks gambling sites and points the money somewhere good.">
+<title>Got It Twisted</title>
+<meta name="description" content="A free Windows app that blocks gambling sites in your browsers, for a week or for good, and helps you keep the money.">
+<meta property="og:title" content="Got It Twisted">
+<meta property="og:description" content="A free Windows app that blocks gambling sites, for a week or for good.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="__SITE__/app.png">
+<meta property="og:image" content="__SITE__/demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <style>
-/* Layout: deep green opening with the real app window crossing into the white page; everything else is plain reading width. */
-:root{--pine:#16453a;--ink:#16302a;--quiet:#4a635b;--mist:#edf3f0;--line:#c9d8d2;--coin:#f4b63f;--stop:#a3341f;
+/* Layout: a night-blue opening with the video crossing into the white page. Below it, plain reading width. */
+:root{--night:#1a2040;--ink:#1a2040;--quiet:#555d80;--mist:#eef0f9;--line:#c8cde2;--coin:#ffcf70;--stop:#a3341f;
  --display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color-scheme:light}
 @font-face{font-family:"Bricolage Grotesque";src:url(bricolage.woff2) format("woff2");font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
@@ -25,45 +25,122 @@ h1{font-size:clamp(2.6rem,6.4vw,4.4rem)}
 h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 p{margin:0}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
-.top{background:var(--pine);color:#fff;padding:28px 0 190px}
+.top{background:var(--night);color:#fff;padding:28px 0 230px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .name{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:650;font-size:1.15rem;color:var(--coin)}
 .name img{width:36px;height:36px}
 .lead{display:grid;gap:22px;max-width:680px;padding-top:72px}
-.lead p{font-size:1.2rem;color:#dcebe4;max-width:34em}
+.lead p{font-size:1.2rem;color:#c9cfea;max-width:34em}
 .get{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
 .btn{display:inline-block;background:var(--coin);color:var(--ink);font-weight:650;text-decoration:none;padding:15px 26px;border-radius:10px;border:0;font-size:1.05rem;font-family:inherit;cursor:pointer}
 .btn:hover{filter:brightness(1.06)}
-.small{font-size:.95rem;color:#dcebe4}
-.shot{display:block;width:100%;height:auto;margin-top:-140px;border-radius:12px;box-shadow:0 24px 60px -18px rgba(12,40,32,.45);background:#fff}
+.small{font-size:.95rem;color:#c9cfea}
+.film{margin:-180px 0 0;display:grid;gap:14px}
+.frame{position:relative}
+.frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;box-shadow:0 24px 60px -18px rgba(16,20,48,.5);background:var(--night)}
+.frame button{position:absolute;right:14px;bottom:14px;font:600 .95rem var(--body);color:#fff;background:rgba(16,20,48,.78);border:1px solid #ffffff3d;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+.film figcaption{color:var(--quiet);font-size:.95rem;max-width:60em}
+.shot{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 44px -18px rgba(16,20,48,.45);background:#fff}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px;align-items:center}
+@media(max-width:820px){.pair{grid-template-columns:1fr;gap:28px}}
 main{display:grid;gap:88px;padding:88px 0 96px}
 .read{display:grid;gap:18px;max-width:680px;align-content:start}
 .check{background:var(--mist);border-radius:14px;padding:clamp(24px,5vw,44px);display:grid;gap:18px}
 .check form{display:flex;gap:12px;flex-wrap:wrap}
 .check input{flex:1 1 260px;min-width:0;font:inherit;font-size:1.1rem;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.check .btn{background:var(--pine);color:#fff}
+.check .btn{background:var(--night);color:#fff}
 #answer{font-family:var(--display);font-size:1.35rem;font-weight:600;min-height:1.6em;overflow-wrap:anywhere}
 #answer.no{color:var(--stop)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px}
 ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;align-content:start}
 .two li{padding-top:14px;border-top:1px solid var(--line)}
-.give li{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
-.give span{color:var(--quiet)}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px}
+.money li{padding:18px 0;border-top:1px solid var(--line)}
+.money b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:650;line-height:1.3;margin-bottom:4px}
+.money span{color:var(--quiet)}
 ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
 footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--quiet);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
+/* The loud part: full-width night, oversized type, 200 windows going dark. */
+.loud{background:#0c1024;color:#fff;padding:clamp(80px,12vw,150px) 0;margin-top:88px;overflow:hidden}
+.loud .wrap{display:grid;gap:clamp(72px,10vw,130px)}
+.loud h2{font-size:clamp(3.4rem,13vw,9.6rem);line-height:.92;letter-spacing:-.045em}
+.loud h3{font-family:var(--display);font-weight:650;font-size:clamp(2rem,5.4vw,3.9rem);line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.loud .say{font-size:clamp(1.2rem,2.3vw,1.6rem);line-height:1.45;color:#c9cfea;max-width:30em;margin-top:28px}
+.loud .say b{color:#fff;font-weight:650}
+.lies{list-style:none;margin:44px 0 0;padding:0;display:block}
+.lies li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px 48px;align-items:center;padding:34px 0;border-top:1px solid #2b3363}
+.lies s{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.2vw,4rem);line-height:1;letter-spacing:-.03em;color:var(--coin);text-decoration:none;position:relative;justify-self:start;white-space:nowrap}
+.lies s:after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:#ff5b4a;transform:scaleX(1);transform-origin:left}
+.lies p b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.2;font-weight:650;margin-bottom:6px}
+.lies p{color:#c9cfea}.lies p b{color:#fff}
+.js .lies s:after{transform:scaleX(0);transition:transform .55s .25s cubic-bezier(.2,.8,.2,1)}.js .lies .in s:after{transform:scaleX(1)}
+.town{display:grid;gap:26px}
+#panes{display:grid;grid-template-columns:repeat(25,1fr);gap:clamp(3px,.7vw,9px);margin-top:14px}
+#panes i{aspect-ratio:1/1.25;border-radius:2px;background:var(--coin);transition:background .5s}
+#panes i.out{background:#1b2146}
+.tally{display:flex;flex-wrap:wrap;gap:14px 56px}
+.tally div{font-size:1rem;color:#c9cfea}.tally b{display:block;font-family:var(--display);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:650;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.loud .again{justify-self:start;font:600 1rem var(--body);color:#fff;background:none;border:1px solid #5a66a0;border-radius:10px;padding:12px 20px;min-height:44px;cursor:pointer}
+.loud .again:hover{background:#1b2146}
+.loud small{display:block;color:#9aa3cc;font-size:.92rem;max-width:48em;line-height:1.6}
+.meter{margin:40px 0 64px}
+.meter b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(3.1rem,12.5vw,9rem);line-height:.95;letter-spacing:-.05em;color:#ff7a66;font-variant-numeric:tabular-nums}
+.meter span{display:block;margin-top:14px;font-size:clamp(1.15rem,2.2vw,1.5rem);color:#c9cfea}
+.cases{list-style:none;margin:0 0 26px;padding:0}
+.cases li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 48px;align-items:baseline;padding:28px 0;border-top:1px solid #2b3363}
+.cases b{font-family:var(--display);font-weight:700;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1;letter-spacing:-.04em;color:#fff}
+.cases p{color:#c9cfea;font-size:1.15rem}.cases p strong{color:#fff;font-weight:650}
+.end{display:grid;gap:30px;justify-items:start}
+@media(max-width:720px){.cases li{grid-template-columns:1fr;padding:24px 0}.lies li{grid-template-columns:1fr;padding:28px 0}#panes{grid-template-columns:repeat(20,1fr)}}
+@media(prefers-reduced-motion:reduce){.js .lies s:after,#panes i{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="bar"><div class="name"><img src="icon.png" alt="">Give, Not Gamble</div><a class="small" href="https://github.com/__REPO__">Source code</a></div>
+ <div class="bar"><div class="name"><img src="icon.png" alt="">Got It Twisted</div><div class="small" style="display:flex;gap:24px"><a href="chemical/">The chemistry</a><a href="https://github.com/__REPO__">Source code</a></div></div>
  <div class="lead">
-  <h1>Block the casinos. Give the bet away.</h1>
-  <p>A free Windows app. One click closes gambling sites in your browsers for as long as you choose, and one more opens a charity where the money can do some good.</p>
-  <div class="get"><a class="btn" href="https://github.com/__REPO__/releases/latest/download/GiveNotGamble.exe">Download for Windows</a><span class="small">Windows 10 and 11. No account, no ads, nothing to install.</span></div>
+  <h1>Got it twisted? Lock the casinos.</h1>
+  <p>A free Windows app. It closes gambling sites in your browsers for a week, a year or for good. Every day you keep the block, a window in your house lights up.</p>
+  <div class="get"><a class="btn" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Download for Windows</a><span class="small">Windows 10 and 11. No account, no ads, nothing to install.</span></div>
  </div>
 </div></header>
-<div class="wrap"><img class="shot" src="app.webp" width="1872" height="1226" alt="The app window: choose how long to stay blocked on the left, give the bet away on the right."></div>
+<div class="wrap"><figure class="film"><div class="frame">
+ <video id="film" autoplay muted loop playsinline preload="metadata" poster="demo.jpg" width="1920" height="1080" aria-label="Someone types a casino address. The page doesn't open. They reload, then try another one. It doesn't open either.">
+  <source src="demo.webm" type="video/webm"><source src="demo.mp4" type="video/mp4"></video>
+ <button id="hold" type="button">Pause</button></div>
+ <figcaption>This is what you see in Chrome. It says "No internet", but only the gambling site is closed. Everything else keeps working. The two addresses are made up.</figcaption></figure></div>
+<section class="loud" aria-labelledby="never"><div class="wrap">
+ <div><h2 id="never">You will never win.</h2>
+  <p class="say">You might win a night. <b>You won't win the game.</b> The maths was finished before you sat down, and every pixel on that screen was put there to keep you in the chair until it's true.</p></div>
+ <div><h3>What the screen says, and what it means</h3>
+  <ul class="lies">
+   <li><s>SO CLOSE!</s><p><b>You lost.</b>"Almost" is the cruellest trick there is. It feels worse than a clean miss, and it makes you want to play more. Your brain treats it a little like a win. Your wallet doesn't.</p></li>
+   <li><s>YOU WIN 0.40</s><p><b>You bet 1.00. You lost 0.60.</b>They took your money and played you a song about it. With the lights and music on, losing feels like winning.</p></li>
+   <li><s>ONE MORE</s><p><b>That's dopamine talking.</b>It isn't the joy of winning. It's the chase. Not knowing is the hook, so they sell you not knowing, every few seconds, all night. <a href="chemical/">See the chemistry</a></p></li>
+   <li><s>FREE SPINS</s><p><b>That's bait.</b>Nobody hands free money to someone they expect to lose to.</p></li>
+   <li><s>YOU'RE A VIP</s><p><b>You're losing enough to get a name.</b>Nobody sends gifts to the people who beat them.</p></li></ul></div>
+ <div class="town"><h3>200 people sit down with $100 each</h3>
+  <p class="say" style="margin:0">One window for each of them. When the money's gone, the light goes out.</p>
+  <div id="panes" role="img" aria-label="200 windows, one for each player. Nearly all of them go dark."></div>
+  <div class="tally"><div><b id="spins">0</b>spins each</div><div><b id="still">200</b>still have money</div><div><b id="took">$0</b>taken by the house</div></div>
+  <p class="say" style="margin:0" id="moral">The few who are still lit? <b>Those are the ones in the adverts.</b> Give them more spins.</p>
+  <button class="again" id="again" type="button">Run it with 200 new people</button>
+  <small>This runs live on your screen, with new luck each time. It's a made-up slot: $1 a spin, paying back 96% on average. 30,000 spins at one every five seconds is about 42 hours, or an hour a day for six weeks. Real games vary.</small></div>
+ <div><h3>Want proof? Here are the records.</h3>
+  <div class="meter"><b id="lost">$0</b><span>lost by gamblers in the US since you opened this page</span></div>
+  <ul class="cases">
+   <li><b>&pound;9,000</b><p><strong>Gone in four days.</strong> This customer's payslip was about &pound;2,000 a month.</p></li>
+   <li><b>&pound;5,000</b><p><strong>Gone in the first 24 hours.</strong> New account, day one. It was over &pound;16,000 before three months were up.</p></li>
+   <li><b>&pound;50,000</b><p><strong>Gone in one month.</strong> About &pound;64,000 went in, in a short time. The checks failed.</p></li>
+   <li><b>79%</b><p><strong>Of the money came from 10% of the accounts.</strong> They don't live off people having a bit of fun. They live off the few who bet the most.</p></li></ul>
+  <small>Three real customers, from the UK gambling regulator's case files: <a href="https://www.gamblingcommission.gov.uk/public-register/public-statement/detail/quinnbet-gibraltar-limited-public-statement">2026</a>, <a href="https://www.gamblingcommission.gov.uk/news/article/gbp10m-fine-for-online-operator-platinum-gaming-limited">2025</a>, <a href="https://www.gamblingcommission.gov.uk/news/article/gbp2m-fine-for-online-operator-spreadex-limited">2025</a>. All three companies had to pay for their failures. The 79% is from <a href="https://natcen.ac.uk/our-research/research/patterns-of-play/">139,152 UK online accounts</a>, 2018 to 2019. The counter spreads the <a href="https://www.prnewswire.com/news-releases/commercial-gaming-revenue-hits-78-7-billion-in-2025--driving-record-18-1-billion-in-gaming-taxes-nationwide-302697602.html">$78.72 billion US casinos and betting companies kept in 2025</a> over every second of the year.</small></div>
+ <div class="end"><h3>It was never about your twenty. It's about your rent, your sleep, your health and your family's money.</h3>
+  <p class="say" style="margin:0"><b>You're not weak.</b> You're one person against a building full of people who are paid to keep you there. So stop playing on their ground. Close the door, and keep the lights on at home.</p>
+  <a class="btn" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Lock the casinos</a>
+  <p class="say" style="margin:0;font-size:1.1rem">Bad night? Losing money is not the end of you. <a href="https://www.gamblingtherapy.org/">Talk to someone free, in any country</a>. If you might hurt yourself, call your local emergency number or <a href="https://findahelpline.com/">find a helpline now</a>.</p>
+  <small>Where this comes from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2658737/">near-misses and the brain</a> (Clark and others, 2009), <a href="https://uwaterloo.ca/news/what-does-winning-sound-you">losses dressed up as wins</a> (University of Waterloo), <a href="https://pubmed.ncbi.nlm.nih.gov/12649484/">dopamine and not knowing</a> (Fiorillo and others, 2003, in monkeys).</small></div>
+</div></section>
 <main class="wrap">
  <section class="check" aria-labelledby="try">
   <h2 id="try">Would it stop this site?</h2>
@@ -71,31 +148,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <form id="f"><input id="site" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Site address" value="lucky-casino-77.com"><button class="btn" type="submit">Check</button></form>
   <p id="answer" role="status"></p>
  </section>
+ <section class="pair"><div class="read"><h2>Choose for good, if you can</h2>
+  <p>"For good" is the one we recommend. There's no end date to wait for, and the app will never offer to take the block off.</p>
+  <p>Not ready? Start with a week and add time. The app won't take it off early.</p>
+  <p><strong>To make it stronger,</strong> use a Windows account without administrator rights, and let someone you trust keep the administrator password.</p></div>
+  <img class="shot" src="app.webp" width="1300" height="924" alt="The app on day 13. Thirteen windows in a house are lit. For good is marked Recommended." loading="lazy"></section>
  <section class="two">
   <div class="read"><h2>What it does</h2><ul>
    <li>Blocks over 8,000 of the most visited gambling sites by name.</li>
    <li>Blocks new ones too, when the address has casino, slot or betting words in it.</li>
    <li>Works in Chrome, Edge, Brave, Vivaldi and Firefox.</li>
-   <li>Runs for a week, a month, six months or a year. You can add time. The app won't take it off early.</li>
+   <li>Runs for a week, a month, six months, a year or for good.</li>
    <li>Counts what you didn't gamble.</li></ul></div>
   <div class="read"><h2>What it can't do</h2><ul>
    <li>It can't catch everything. It stops about 70% of the 750,000 gambling addresses on public lists, including the popular ones. Most of the rest are throwaway copies.</li>
    <li>Opera ignores the name rules, and its built-in VPN can go around the list.</li>
    <li>It covers this computer only. Your phone needs its own blocker.</li>
-   <li>Someone determined, with administrator rights, can undo it. It buys you time, and that's often enough.</li>
+   <li>Someone determined, with administrator rights, can undo it. That includes "for good". It puts time between you and the bet.</li>
    <li>A few harmless poker, betting or lottery news sites get blocked as well.</li></ul></div>
  </section>
- <section class="read give"><h2>Where the money can go</h2>
-  <p>The app opens the charity's own page. It never handles your money, and nobody here gets a share. None of these charities are partners.</p>
-  <ul>
-   <li><a href="https://www.givedirectly.org/donate/">GiveDirectly</a><span>Sends cash to people living in poverty</span></li>
-   <li><a href="https://www.againstmalaria.com/donation.aspx">Against Malaria Foundation</a><span>Buys nets that protect families</span></li>
-   <li><a href="https://gordonmoody.org.uk/">Gordon Moody</a><span>Treats people harmed by gambling</span></li></ul></section>
+ <section class="read" id="burn"><h2>Feeling the burn right now?</h2>
+  <p>You only have to get through the next 20 minutes. The app has a timer for it.</p>
+  <ol><li>Put the phone or laptop down and leave the room.</li><li>Call or text one person. You don't have to say why.</li><li>Move the money first, then decide. Pick something from the list below.</li></ol></section>
+ <section id="money" style="display:grid;gap:24px"><div class="read"><h2>Where the money can go instead</h2></div>
+  <ul class="money">
+   <li><b>Pay off what you owe</b><span>Start with the debt that charges the most interest.</span></li>
+   <li><b>Pay a bill early</b><span>Rent, power or phone. Next month gets easier.</span></li>
+   <li><b>Give it to someone you trust</b><span>Agree on a date. They keep it until then, whatever you say.</span></li>
+   <li><b>Lock it in savings</b><span>Ask your bank for an account where taking money out needs notice.</span></li>
+   <li><b>Keep a small emergency fund</b><span>One week of food and transport is a good first goal.</span></li>
+   <li><b>Buy something you'll still have</b><span>Shoes, a repair, a tool for work.</span></li>
+   <li><b>Spend it with people</b><span>Dinner, a trip to the sea, a present for your kid.</span></li>
+   <li><b>Learn something that pays</b><span>A course, a licence, or books for the job you want.</span></li></ul>
+  <p class="read">Be careful with anything that promises to win it back. Fast trading, meme coins and "just one more" can feel just like the casino.</p></section>
  <section class="read"><h2>The first time you open it</h2>
   <ol><li>Windows may say it doesn't recognise the app, because it has no paid certificate. Choose "More info", then "Run anyway".</li>
    <li>Windows asks for permission, because the block covers the whole computer. Choose "Yes".</li>
    <li>Pick a length, press "Block gambling sites", then close and reopen your browsers.</li></ol>
   <p>You don't have to take it on trust: <a href="https://github.com/__REPO__">all the code is public</a>, and each release is built and tested in the open on GitHub.</p></section>
+ <section class="read" id="real"><h2>Make sure it's the real one</h2>
+  <p>Only download Got It Twisted from this page or from <a href="https://github.com/__REPO__">github.com/__REPO__</a>. Copies from anywhere else may not be safe.</p>
+  <ul class="money" style="display:block">
+   <li><b>It's free</b><span>You never have to pay to use it, keep it or get help with it.</span></li>
+   <li><b>It never asks for your accounts</b><span>No passwords, bank details, or secret wallet words. Anyone who asks for those in our name is a scammer.</span></li>
+   <li><b>We don't recover lost money</b><span>Nobody from here will message you offering to win back what you lost.</span></li></ul>
+  <p>Seen a fake? <a href="https://github.com/__REPO__/issues">Tell us here</a>.</p></section>
  <section class="read"><h2>Blocking is one step</h2>
   <p><a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> gives free support online, in any country. <a href="https://gamblersanonymous.org/">Gamblers Anonymous</a> has meetings in many places. <a href="https://betblocker.org/">BetBlocker</a> is a charity with free blockers for phones too. Many banks can also block gambling payments if you ask.</p></section>
 </main>
@@ -110,6 +207,37 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   var stop=FindProxyForURL('',h)!=='DIRECT';
   a.className=stop?'no':'';a.textContent=stop?h+' is blocked.':h+' stays open.';
  }
+ var v=document.getElementById('film'),p=document.getElementById('hold');
+ function label(){p.textContent=v.paused?'Play':'Pause'}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}
+ p.addEventListener('click',function(){v.paused?v.play():v.pause()});v.addEventListener('play',label);v.addEventListener('pause',label);label();
+ /* US gamblers' losses since the page opened: 78.72 billion dollars in 2025, per second. */
+ var lost=document.getElementById('lost'),t0=Date.now();function tick(){lost.textContent='$'+Math.round((Date.now()-t0)/1000*78.72e9/31536000).toLocaleString('en-US')}
+ tick();setInterval(tick,matchMedia('(prefers-reduced-motion: reduce)').matches?5000:100);
+ /* 200 players, $100 each, $1 a spin. The table pays back 96%. Nothing is fixed in advance: every run draws new luck. */
+ var PAY=[[300,.0004],[50,.0045],[20,.01],[5,.035],[2,.09],[.5,.12]],N=200,S=30000,STEPS=150,box=document.getElementById('panes'),cells=[],timer=0;
+ var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ for(var n=0;n<N;n++)cells.push(box.appendChild(document.createElement('i')));
+ function at(k){return Math.round(S*Math.pow(k/STEPS,2.2))}
+ function play(){
+  var gone=[],left=[],k,j;for(k=0;k<=STEPS;k++)left.push(0);
+  for(j=0;j<N;j++){var m=100,d=0,c=1;left[0]+=100;
+   for(var q=1;q<=S;q++){if(!d){var u=Math.random();m-=1;for(var z=0;z<PAY.length;z++){if(u<PAY[z][1]){m+=PAY[z][0];break}u-=PAY[z][1]}if(m<1)d=q}
+    while(c<=STEPS&&at(c)<=q){left[c]+=m;c++}}
+   gone.push(d)}
+  return{gone:gone,left:left}}
+ function show(g,k){var t=at(k),a=0;g.gone.forEach(function(d,j){var o=d&&d<=t;cells[j].className=o?'out':'';if(!o)a++});
+  document.getElementById('spins').textContent=t.toLocaleString('en-US');document.getElementById('still').textContent=a;
+  document.getElementById('moral').innerHTML=a?'The few who are still lit? <b>Those are the ones in the adverts.</b> Give them more spins.':'<b>Nobody is left.</b> Same game, same odds, every light out.';
+  var h=Math.round(N*100-g.left[k]);document.getElementById('took').textContent=(h<0?'-$':'$')+Math.abs(h).toLocaleString('en-US')}
+ function go(){clearInterval(timer);var g=play(),k=0;if(still){show(g,STEPS);return}show(g,0);timer=setInterval(function(){show(g,++k);if(k>=STEPS)clearInterval(timer)},80)}
+ document.getElementById('again').addEventListener('click',go);
+ document.documentElement.classList.add('js');
+ var rows=document.querySelectorAll('.lies li');
+ if('IntersectionObserver'in window){
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.5});rows.forEach(function(x){io.observe(x)});
+  var once=new IntersectionObserver(function(e){if(e[0].isIntersecting){once.disconnect();go()}},{threshold:.3});once.observe(box)
+ }else{rows.forEach(function(x){x.classList.add('in')});go()}
  f.addEventListener('submit',function(e){e.preventDefault();run()});run();
 })();
 </script>

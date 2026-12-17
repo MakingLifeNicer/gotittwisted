@@ -1,4 +1,4 @@
-// Give, Not Gamble. GPL-3.0. Everything that changes the computer is in this file.
+// Got It Twisted. GPL-3.0. Everything that changes the computer is in this file.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -9,12 +9,15 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace GiveNotGamble
+namespace GotItTwisted
 {
     public sealed class Engine
     {
-        const string HostsBegin = "# >>> Give, Not Gamble >>>";
-        const string HostsEnd = "# <<< Give, Not Gamble <<<";
+        const string HostsBegin = "# >>> Got It Twisted >>>";
+        const string HostsEnd = "# <<< Got It Twisted <<<";
+        // Version 1.0.0 was called Give, Not Gamble. Its block is taken over, never left behind.
+        const string OldBegin = "# >>> Give, Not Gamble >>>";
+        const string OldEnd = "# <<< Give, Not Gamble <<<";
         static readonly string[,] Chromium = {
             { "Chrome", @"SOFTWARE\Policies\Google\Chrome" },
             { "Edge", @"SOFTWARE\Policies\Microsoft\Edge" },
@@ -31,15 +34,31 @@ namespace GiveNotGamble
             root = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
             prefix = "";
             hosts = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), @"drivers\etc\hosts");
+            TakeOverOldName();
         }
 
         // Used by the self test: a scratch registry key and a scratch hosts file.
         public Engine(RegistryKey testRoot, string testPrefix, string testHosts)
         {
             root = testRoot; prefix = testPrefix; hosts = testHosts;
+            TakeOverOldName();
         }
 
-        string StateKey { get { return prefix + @"SOFTWARE\GiveNotGamble"; } }
+        void TakeOverOldName()
+        {
+            string oldKey = prefix + @"SOFTWARE\GiveNotGamble";
+            using (var old = root.OpenSubKey(oldKey))
+            {
+                if (old == null || Active) return;
+                // The start date goes last: until it is there, a run that was cut short starts over.
+                foreach (string n in old.GetValueNames()) if (n != "StartedUtc") Set(n, Convert.ToString(old.GetValue(n), CultureInfo.InvariantCulture));
+                var started = old.GetValue("StartedUtc") as string;
+                if (started != null) Set("StartedUtc", started);
+            }
+            root.DeleteSubKeyTree(oldKey, false);
+        }
+
+        string StateKey { get { return prefix + @"SOFTWARE\GotItTwisted"; } }
 
         // ---- lists -------------------------------------------------------
         static List<string> Data(string name)
@@ -105,6 +124,11 @@ namespace GiveNotGamble
             return d;
         }
 
+        /// "For good" is stored as this date. No button, command or later run brings it forward.
+        static readonly DateTime Forever = new DateTime(9999, 12, 31, 0, 0, 0, DateTimeKind.Utc);
+        public const int ForGood = -1;
+        public bool Permanent { get { DateTime? u = Until; return u.HasValue && u.Value.Year == 9999; } }
+
         static string Iso(DateTime d) { return d.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture); }
 
         public bool Active { get { return Get("StartedUtc") != null; } }
@@ -126,8 +150,14 @@ namespace GiveNotGamble
             DateTime now = DateTime.UtcNow, start = now;
             DateTime? old = Until;
             if (old.HasValue && old.Value > now) start = old.Value;
-            DateTime until = start.AddDays(days), limit = now.AddYears(5);
-            if (until > limit) until = start > limit ? start : limit;
+            DateTime until;
+            if (days == ForGood || Permanent) until = Forever;
+            else
+            {
+                until = start.AddDays(days);
+                DateTime limit = now.AddYears(5);
+                if (until > limit) until = start > limit ? start : limit;
+            }
             if (Active && Predictions) predictions = true;
 
             // State first: if anything below fails, Unblock can still clean up.
@@ -175,13 +205,15 @@ namespace GiveNotGamble
             }
         }
 
-        static string CutSection(string text)
+        static string CutSection(string text) { return Cut(Cut(text, HostsBegin, HostsEnd), OldBegin, OldEnd); }
+
+        static string Cut(string text, string begin, string end)
         {
-            int a = text.IndexOf(HostsBegin, StringComparison.Ordinal);
+            int a = text.IndexOf(begin, StringComparison.Ordinal);
             if (a < 0) return text;
-            int b = text.IndexOf(HostsEnd, a, StringComparison.Ordinal);
+            int b = text.IndexOf(end, a, StringComparison.Ordinal);
             if (b < 0) return text; // damaged by hand: do not guess
-            b += HostsEnd.Length;
+            b += end.Length;
             if (b < text.Length && text[b] == '\r') b++;
             if (b < text.Length && text[b] == '\n') b++;
             return text.Substring(0, a) + text.Substring(b);
@@ -206,7 +238,7 @@ namespace GiveNotGamble
         {
             string before = File.Exists(hosts) ? File.ReadAllText(hosts, Raw) : "";
             string text = CutSection(before);
-            if (text.IndexOf(HostsBegin, StringComparison.Ordinal) >= 0) throw new InvalidOperationException("The hosts file holds a damaged Give, Not Gamble section.");
+            if (text.IndexOf(HostsBegin, StringComparison.Ordinal) >= 0 || text.IndexOf(OldBegin, StringComparison.Ordinal) >= 0) throw new InvalidOperationException("The hosts file holds a damaged Got It Twisted section.");
             var all = Data("domains.txt");
             if (predictions) all.AddRange(Data("predictions.txt"));
             var sb = new StringBuilder();
@@ -226,6 +258,7 @@ namespace GiveNotGamble
         public List<string> Unblock()
         {
             if (!Active) throw new InvalidOperationException("The block is not on.");
+            if (Permanent) throw new InvalidOperationException("You chose to block gambling for good.");
             DateTime? until = Until;
             if (!until.HasValue || DateTime.UtcNow < until.Value)
                 throw new InvalidOperationException("You chose to stay blocked until " + (until.HasValue ? until.Value.ToLocalTime().ToString("d MMMM yyyy") : "a later date") + ".");

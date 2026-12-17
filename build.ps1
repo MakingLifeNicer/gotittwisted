@@ -1,4 +1,4 @@
-# Builds dist\GiveNotGamble.exe with the C# compiler that ships with Windows. Nothing to install.
+# Builds dist\GotItTwisted.exe with the C# compiler that ships with Windows. Nothing to install.
 param([switch]$Test)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
@@ -8,7 +8,7 @@ $opt = @('/nologo', '/optimize+', '/warnaserror+', '/target:winexe', "/lib:$fw\W
   '/r:PresentationCore.dll', '/r:PresentationFramework.dll', '/r:WindowsBase.dll', '/r:System.Xaml.dll',
   '/resource:src\Window.xaml,Window.xaml')
 foreach ($d in 'domains', 'names', 'allow', 'allow_names', 'predictions') { $opt += "/resource:data\$d.txt,$d.txt" }
-if ($Test) { $opt += '/define:TEST', '/out:dist\GiveNotGamble.test.exe' }
-else { $opt += '/win32manifest:src\app.manifest', '/win32icon:src\app.ico', '/out:dist\GiveNotGamble.exe' }
+if ($Test) { $opt += '/define:TEST', '/out:dist\GotItTwisted.test.exe' }
+else { $opt += '/win32manifest:src\app.manifest', '/win32icon:src\app.ico', '/out:dist\GotItTwisted.exe' }
 & "$fw\csc.exe" @opt src\Engine.cs src\Program.cs
 if ($LASTEXITCODE) { throw "Build failed ($LASTEXITCODE)" }

@@ -23,14 +23,14 @@ jobs:
       - name: Make the website
         shell: bash
         run: |
-          ./dist/GiveNotGamble.test.exe "-pac:rules.js"
+          ./dist/GotItTwisted.test.exe "-pac:rules.js"
           cp -r site _site && mv rules.js _site/rules.js
           owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr 'A-Z' 'a-z')
           if [ -f _site/CNAME ]; then url="https://$(cat _site/CNAME)"; else url="https://$owner.github.io/${GITHUB_REPOSITORY#*/}"; fi
-          sed -i "s|__REPO__|$GITHUB_REPOSITORY|g; s|__SITE__|$url|g" _site/index.html
-          (cd dist && sha256sum GiveNotGamble.exe > GiveNotGamble.exe.sha256)
+          sed -i "s|__REPO__|$GITHUB_REPOSITORY|g; s|__SITE__|$url|g" _site/index.html _site/404.html _site/chemical/index.html
+          (cd dist && sha256sum GotItTwisted.exe > GotItTwisted.exe.sha256)
       - uses: actions/upload-artifact@v4
-        with: { name: app, path: "dist/GiveNotGamble.exe*" }
+        with: { name: app, path: "dist/GotItTwisted.exe*" }
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with: { path: _site }
@@ -52,4 +52,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: app }
       - env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create "$GITHUB_REF_NAME" GiveNotGamble.exe GiveNotGamble.exe.sha256 --repo "$GITHUB_REPOSITORY" --title "Give, Not Gamble ${GITHUB_REF_NAME#v}" --notes "Built and tested by GitHub Actions from this tag. The .sha256 file holds the checksum."
+        run: gh release create "$GITHUB_REF_NAME" GotItTwisted.exe GotItTwisted.exe.sha256 --repo "$GITHUB_REPOSITORY" --title "Got It Twisted ${GITHUB_REF_NAME#v}" --notes "Built and tested by GitHub Actions from this tag. The .sha256 file holds the checksum."
