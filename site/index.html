@@ -11,46 +11,68 @@
 <meta property="og:image" content="__SITE__/demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<script>if(/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))document.documentElement.className='phone'</script>
 <style>
-/* Layout: a night-blue opening with the video crossing into the white page. Below it, plain reading width. */
-:root{--night:#1a2040;--ink:#1a2040;--quiet:#555d80;--mist:#eef0f9;--line:#c8cde2;--coin:#ffcf70;--stop:#a3341f;
+/* Layout: all white and airy. A soft morning light sits in the top corner, yellow is the light in the windows, red is money lost. */
+:root{--ink:#121833;--soft:#4b5270;--quiet:#5d6380;--line:#e6e8ef;--tint:#f7f8fa;--coin:#ffcf70;--sun:#ffc63c;--red:#d43f2b;
  --display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color-scheme:light}
 @font-face{font-family:"Bricolage Grotesque";src:url(bricolage.woff2) format("woff2");font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--body)}
-a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--coin);outline-offset:3px;border-radius:6px}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:#b9bed0}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 h1,h2{font-family:var(--display);font-weight:650;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.6rem,6.4vw,4.4rem)}
+h1{font-size:clamp(2.6rem,6.4vw,4.4rem);letter-spacing:-.035em}
 h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 p{margin:0}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
-.top{background:var(--night);color:#fff;padding:28px 0 230px}
+.top{background:radial-gradient(ellipse 70% 90% at 92% -10%,#fff1c7 0,#fff8e6 38%,#fff 72%);color:var(--ink);padding:28px 0 64px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.name{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:650;font-size:1.15rem;color:var(--coin)}
+.links{display:flex;gap:24px}.links a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.links a{color:var(--soft)}.links a:hover{color:var(--ink)}
+.name{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:650;font-size:1.15rem;color:var(--ink)}
 .name img{width:36px;height:36px}
 .lead{display:grid;gap:22px;max-width:680px;padding-top:72px}
-.lead p{font-size:1.2rem;color:#c9cfea;max-width:34em}
+.lead p{font-size:1.2rem;color:var(--soft);max-width:34em}
 .get{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
-.btn{display:inline-block;background:var(--coin);color:var(--ink);font-weight:650;text-decoration:none;padding:15px 26px;border-radius:10px;border:0;font-size:1.05rem;font-family:inherit;cursor:pointer}
-.btn:hover{filter:brightness(1.06)}
-.small{font-size:.95rem;color:#c9cfea}
-.film{margin:-180px 0 0;display:grid;gap:14px}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:650;text-decoration:none;padding:15px 26px;border-radius:12px;border:0;font-size:1.05rem;font-family:inherit;cursor:pointer;box-shadow:0 1px 0 rgba(18,24,51,.08),0 8px 20px -10px rgba(214,150,0,.55);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(18,24,51,.08),0 12px 24px -10px rgba(214,150,0,.6)}
+.small{font-size:.95rem;color:var(--quiet)}
+.film{margin:0;display:grid;gap:14px}
 .frame{position:relative}
-.frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;box-shadow:0 24px 60px -18px rgba(16,20,48,.5);background:var(--night)}
+.frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;box-shadow:0 0 0 1px rgba(18,24,51,.06),0 30px 70px -30px rgba(18,24,51,.45);background:#1a2040}
 .frame button{position:absolute;right:14px;bottom:14px;font:600 .95rem var(--body);color:#fff;background:rgba(16,20,48,.78);border:1px solid #ffffff3d;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
 .film figcaption{color:var(--quiet);font-size:.95rem;max-width:60em}
-.shot{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 44px -18px rgba(16,20,48,.45);background:#fff}
+.shot{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(18,24,51,.06),0 22px 50px -24px rgba(18,24,51,.4);background:#fff}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px;align-items:center}
 @media(max-width:820px){.pair{grid-template-columns:1fr;gap:28px}}
-main{display:grid;gap:88px;padding:88px 0 96px}
-.read{display:grid;gap:18px;max-width:680px;align-content:start}
-.check{background:var(--mist);border-radius:14px;padding:clamp(24px,5vw,44px);display:grid;gap:18px}
-.check form{display:flex;gap:12px;flex-wrap:wrap}
-.check input{flex:1 1 260px;min-width:0;font:inherit;font-size:1.1rem;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.check .btn{background:var(--night);color:#fff}
-#answer{font-family:var(--display);font-size:1.35rem;font-weight:600;min-height:1.6em;overflow-wrap:anywhere}
-#answer.no{color:var(--stop)}
+main{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:break-word;gap:96px;padding:96px 0 104px;border-top:1px solid var(--line)}
+.read{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:680px;align-content:start}
+/* The checker, right under the headline: one field, one button, the answer below. It runs rules.js in the page. */
+.find{display:grid;gap:10px;align-content:start}.find form{display:grid;gap:10px}.find .hint,.find .small{font-size:.92rem;text-wrap:pretty}
+.find label{font-weight:600;font-size:1.05rem;line-height:1.3}
+.field{display:flex;gap:10px}
+.field input{flex:1 1 auto;width:0;min-width:0;font:inherit;font-size:1.1rem;padding:13px 16px;border:1.5px solid #8f95ab;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(18,24,51,.04)}
+.field input:hover{border-color:var(--quiet)}
+.field input::placeholder{color:#6a7089;opacity:1}
+.field .btn{flex:none;background:var(--ink);color:#fff;padding:13px 24px;box-shadow:none}
+.field .btn:hover{transform:none;background:#262d4d;box-shadow:none}
+.find :focus-visible,#answer :focus-visible{border-radius:12px}
+#answer{display:grid;gap:8px;justify-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 14px 34px -22px rgba(18,24,51,.35);overflow-wrap:anywhere}
+#answer:empty{display:none}
+#answer p{max-width:36em}
+#answer .verdict{position:relative;padding-left:22px;font-family:var(--display);font-size:1.25rem;font-weight:650;line-height:1.3;color:var(--ink)}
+#answer .verdict:before{content:"";position:absolute;left:0;top:.42em;width:11px;height:11px;border-radius:50%;background:#a3a8bb}
+#answer.shut .verdict:before{background:var(--sun)}#answer.open .verdict:before{background:var(--red)}#answer.pred .verdict:before{background:none;box-shadow:inset 0 0 0 2.5px var(--sun)}
+#answer.note .verdict{padding-left:0;font:500 1.05rem/1.5 var(--body)}#answer.note .verdict:before{display:none}
+#answer .more{color:var(--soft);font-size:1.02rem}
+#answer .fine{font-size:.92rem;line-height:1.5;color:var(--quiet)}
+.btn.report{background:#fff;color:var(--ink);border:1.5px solid #cdd1de;padding:11px 20px;font-size:1rem;margin:4px 0 2px;box-shadow:none}
+.btn.report:hover{border-color:var(--ink);transform:none;box-shadow:none}
+/* Wide screens: the checker gets its own column beside the pitch, so the download button stays where it was. */
+@media(min-width:1024px){.lead{max-width:none;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto 1fr;column-gap:48px;margin-bottom:-22px}.lead h1{grid-column:1/-1;max-width:680px}.lead>p,.lead .get{grid-column:1}.find{grid-column:2;grid-row:2/5}}
+/* Narrow screens: tighter, so the checker and the main button both fit on the first screen. */
+@media(max-width:600px){.lead{padding-top:28px;gap:16px}.lead p{font-size:1.1rem}.find,.find form{gap:8px}.top{padding-bottom:44px}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px}
 ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;align-content:start}
 .two li{padding-top:14px;border-top:1px solid var(--line)}
@@ -60,54 +82,109 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;align-content:start}
 .money span{color:var(--quiet)}
 ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
 footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--quiet);font-size:.95rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
-/* The loud part: full-width night, oversized type, 200 windows going dark. */
-.loud{background:#0c1024;color:#fff;padding:clamp(80px,12vw,150px) 0;margin-top:88px;overflow:hidden}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+/* The loud part: still white, carried by oversized type, red strike-throughs and 200 windows going dark. */
+.loud{background:#fff;color:var(--ink);padding:clamp(80px,12vw,150px) 0;margin-top:clamp(56px,8vw,96px);overflow:hidden}
 .loud .wrap{display:grid;gap:clamp(72px,10vw,130px)}
-.loud h2{font-size:clamp(3.4rem,13vw,9.6rem);line-height:.92;letter-spacing:-.045em}
-.loud h3{font-family:var(--display);font-weight:650;font-size:clamp(2rem,5.4vw,3.9rem);line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
-.loud .say{font-size:clamp(1.2rem,2.3vw,1.6rem);line-height:1.45;color:#c9cfea;max-width:30em;margin-top:28px}
-.loud .say b{color:#fff;font-weight:650}
+.loud h2{font-size:clamp(3.4rem,13vw,9.6rem);line-height:.92;letter-spacing:-.05em}
+.loud h3{font-family:var(--display);font-weight:650;font-size:clamp(2rem,5.4vw,3.9rem);line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.loud .say{font-size:clamp(1.2rem,2.3vw,1.6rem);line-height:1.45;color:var(--soft);max-width:30em;margin-top:28px}
+.loud .say b{color:var(--ink);font-weight:650}
 .lies{list-style:none;margin:44px 0 0;padding:0;display:block}
-.lies li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px 48px;align-items:center;padding:34px 0;border-top:1px solid #2b3363}
-.lies s{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.2vw,4rem);line-height:1;letter-spacing:-.03em;color:var(--coin);text-decoration:none;position:relative;justify-self:start;white-space:nowrap}
-.lies s:after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:#ff5b4a;transform:scaleX(1);transform-origin:left}
+.lies li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px 48px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
+.lies s{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.2vw,4rem);line-height:1;letter-spacing:-.03em;color:var(--ink);text-decoration:none;position:relative;justify-self:start;white-space:nowrap}
+.lies s:after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:var(--red);transform:scaleX(1);transform-origin:left}
 .lies p b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.2;font-weight:650;margin-bottom:6px}
-.lies p{color:#c9cfea}.lies p b{color:#fff}
+.lies p{color:var(--soft)}.lies p b{color:var(--ink)}
 .js .lies s:after{transform:scaleX(0);transition:transform .55s .25s cubic-bezier(.2,.8,.2,1)}.js .lies .in s:after{transform:scaleX(1)}
 .town{display:grid;gap:26px}
 #panes{display:grid;grid-template-columns:repeat(25,1fr);gap:clamp(3px,.7vw,9px);margin-top:14px}
-#panes i{aspect-ratio:1/1.25;border-radius:2px;background:var(--coin);transition:background .5s}
-#panes i.out{background:#1b2146}
+#panes i{aspect-ratio:1/1.25;border-radius:3px;background:var(--sun);transition:background .5s}
+#panes i.out{background:#e1e3ea}
 .tally{display:flex;flex-wrap:wrap;gap:14px 56px}
-.tally div{font-size:1rem;color:#c9cfea}.tally b{display:block;font-family:var(--display);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:650;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
-.loud .again{justify-self:start;font:600 1rem var(--body);color:#fff;background:none;border:1px solid #5a66a0;border-radius:10px;padding:12px 20px;min-height:44px;cursor:pointer}
-.loud .again:hover{background:#1b2146}
-.loud small{display:block;color:#9aa3cc;font-size:.92rem;max-width:48em;line-height:1.6}
+.tally div{font-size:1rem;color:var(--quiet)}.tally b{display:block;font-family:var(--display);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:650;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.loud .again{justify-self:start;font:600 1rem var(--body);color:var(--ink);background:#fff;border:1.5px solid #cdd1de;border-radius:12px;padding:12px 20px;min-height:44px;cursor:pointer}
+.loud .again:hover{border-color:var(--ink)}
+.loud small{display:block;color:var(--quiet);font-size:.92rem;max-width:48em;line-height:1.6}
 .meter{margin:40px 0 64px}
-.meter b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(3.1rem,12.5vw,9rem);line-height:.95;letter-spacing:-.05em;color:#ff7a66;font-variant-numeric:tabular-nums}
-.meter span{display:block;margin-top:14px;font-size:clamp(1.15rem,2.2vw,1.5rem);color:#c9cfea}
+.meter b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(3.1rem,12.5vw,9rem);line-height:.95;letter-spacing:-.05em;color:var(--red);font-variant-numeric:tabular-nums}
+.meter span{display:block;margin-top:14px;font-size:clamp(1.15rem,2.2vw,1.5rem);color:var(--soft)}
 .cases{list-style:none;margin:0 0 26px;padding:0}
-.cases li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 48px;align-items:baseline;padding:28px 0;border-top:1px solid #2b3363}
-.cases b{font-family:var(--display);font-weight:700;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1;letter-spacing:-.04em;color:#fff}
-.cases p{color:#c9cfea;font-size:1.15rem}.cases p strong{color:#fff;font-weight:650}
+.cases li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 48px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line)}
+.cases b{font-family:var(--display);font-weight:700;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.cases p{color:var(--soft);font-size:1.15rem}.cases p strong{color:var(--ink);font-weight:650}
 .end{display:grid;gap:30px;justify-items:start}
 @media(max-width:720px){.cases li{grid-template-columns:1fr;padding:24px 0}.lies li{grid-template-columns:1fr;padding:28px 0}#panes{grid-template-columns:repeat(20,1fr)}}
-@media(prefers-reduced-motion:reduce){.js .lies s:after,#panes i{transition:none}}
+@media(prefers-reduced-motion:reduce){.js .lies s:after,#panes i,.btn{transition:none}.btn:hover{transform:none}}
+/* Phones can't run the Windows app, so they get a phone blocker and a way to send the link to a computer. */
+.ph,.btn.ph{display:none}.phone .pc,.phone .btn.pc{display:none}.phone .ph{display:block}.phone .btn.ph{display:inline-block}
+.btn.send{background:#fff;color:var(--ink);border:1.5px solid #cdd1de;box-shadow:none}.btn.send:hover{border-color:var(--ink);transform:none;box-shadow:none}
 </style>
+<noscript><style>.find form,.find .hint{display:none}</style></noscript>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="bar"><div class="name"><img src="icon.png" alt="">Got It Twisted</div><div class="small" style="display:flex;gap:24px"><a href="chemical/">The chemistry</a><a href="https://github.com/__REPO__">Source code</a></div></div>
+ <div class="bar"><div class="name"><img src="icon.png" alt="">Got It Twisted</div><div class="small links"><a href="chemical/">The chemistry</a><a href="https://github.com/__REPO__">Source code</a></div></div>
  <div class="lead">
   <h1>Got it twisted? Lock the casinos.</h1>
+  <div class="find">
+   <form id="f" action="#" novalidate><label for="site">Paste a casino link to check it</label>
+    <div class="field"><input id="site" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="2048" placeholder="lucky-casino-77.com" aria-describedby="hint"><button class="btn" type="submit">Check</button></div></form>
+   <p class="small hint" id="hint">Nothing you type leaves this page unless you press Report.</p>
+   <noscript><p class="small">Turn on JavaScript to check a site here. The check runs only in your browser.</p></noscript>
+   <div id="answer" role="status"></div>
+  </div>
+  <script>
+  /* Runs as soon as the field exists, so Enter never reloads the page, even while rules.js is still loading.
+     Only the site name, reduced from what was pasted, is ever put into the Report link. */
+  (function(){
+   var PRED={'polymarket.com':1,'polymarket.us':1,'kalshi.com':1,'predictit.org':1,'manifold.markets':1,'limitless.exchange':1}; /* = data/predictions.txt */
+   var f=document.getElementById('f'),box=document.getElementById('site'),a=document.getElementById('answer');
+   function add(tag,cls,text){var e=document.createElement(tag);e.className=cls;e.textContent=text;return a.appendChild(e)}
+   function say(kind,head,lines,report){
+    a.textContent='';a.className=kind;add('p','verdict',head);
+    (lines||[]).forEach(function(t){add('p','more',t)});
+    if(report){var r=add('a','btn report','Report this site');r.href=report.url;r.target='_blank';r.rel='noopener noreferrer';
+     add('p','fine','This opens GitHub in a new tab. You need a free GitHub account, and the report is public. Only the name '+report.name+' goes in it.');
+     add('p','fine','A person reads each report. Sites we accept go into the next version of the app. It doesn\'t update itself, so download it again then.')}
+   }
+   /* What people paste: full links, www, paths, ports, capitals, spaces around, a trailing dot, an email address, international names. */
+   function name(raw){
+    var s=raw.trim(),u,h;
+    if(!s)return{err:'Paste a link or type a site name first.'};
+    if(/\s/.test(s))return{err:'Site addresses have no spaces. Paste just the link, or type a name like example.com.'};
+    try{u=new URL(/^[a-z][a-z0-9+.\-]*:\/\//i.test(s)?s.replace(/^[^:]*/,'http'):'http://'+s.replace(/^\/\//,''))}catch(e){return{err:'That doesn\'t look like a site address. Paste just the link, or type a name like example.com.'}}
+    h=u.hostname.toLowerCase().replace(/\.$/,'');
+    if(/^\[|^[0-9.]+$/.test(h))return{err:'That\'s a number address. The app goes by site names, so paste the link with the name in it, like example.com.'};
+    if(h.indexOf('.')<0)return{err:'Type the whole name, with its ending, like example.com.'};
+    if(h.length>253||!/^([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(h))return{err:'That doesn\'t look like a site name. Try something like example.com.'};
+    return{h:h,mail:!!u.username&&!/^[a-z][a-z0-9+.\-]*:\/\//i.test(s)}
+   }
+   function on(h,set){var p=h.split('.'),i;for(i=0;i<p.length-1;i++)if(set&&set[p.slice(i).join('.')]===1)return true;return false}
+   function check(){
+    var n=name(box.value),h=n.h,b,lines=[];
+    if(!h){say('note',n.err);return}
+    if(n.mail)lines.push('That looks like an email address, so this checks the part after the @.');
+    if(h.indexOf('xn--')>=0)lines.push('International names are checked the way your browser sends them.');
+    if(on(h,PRED)){say('pred',h+' is a prediction market.',lines.concat('The app blocks it only if you tick "Also block prediction markets" when you start a block. Once ticked, it stays on until the block ends.'));return}
+    if(typeof FindProxyForURL!=='function'){say('note',document.readyState==='loading'?'The list is still loading. Try again in a second.':'The list didn\'t load. Reload the page and try again.');return}
+    b=h.replace(/^www\.(?=.+\.)/,'');
+    if(FindProxyForURL('http://'+h+'/',h)!=='DIRECT'){say('shut',h+' is blocked.',lines.concat('The app closes it in your browsers, along with every address ending in .'+b+'.'));return}
+    if(on(h,window.A)){say('kept',h+' stays open on purpose.',lines.concat('It\'s on the app\'s list of sites it leaves alone, like help services, charities and news.'));return}
+    if(on(h,window.B)||(window.K&&K.test(h))){say('kept',h+' stays open on purpose.',lines.concat('Its name sounds like gambling, but it\'s the kind the app leaves open, like gambling help or sports scores.'));return}
+    say('open',h+' isn\'t blocked.',lines.concat('If it\'s a gambling site, tell us and we\'ll look at adding it.'),
+     {name:b,url:'https://github.com/__REPO__/issues/new?template=add-site.yml&title='+encodeURIComponent('Add site: '+b)+'&site='+encodeURIComponent(b)});
+   }
+   f.addEventListener('submit',function(e){e.preventDefault();check()});
+  })();
+  </script>
   <p>A free Windows app. It closes gambling sites in your browsers for a week, a year or for good. Every day you keep the block, a window in your house lights up.</p>
-  <div class="get"><a class="btn" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Download for Windows</a><span class="small">Windows 10 and 11. No account, no ads, nothing to install.</span></div>
+  <div class="get"><a class="btn pc" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Download for Windows</a><a class="btn ph" href="https://betblocker.org/">Block this phone</a><button class="btn ph send" type="button">Send it to my computer</button><span class="small ph">Got It Twisted only runs on Windows so far. BetBlocker is a free charity app for iPhone and Android.</span><span class="small pc">Windows 10 and 11. No account, no ads, nothing to install.</span></div>
  </div>
 </div></header>
 <div class="wrap"><figure class="film"><div class="frame">
  <video id="film" autoplay muted loop playsinline preload="metadata" poster="demo.jpg" width="1920" height="1080" aria-label="Someone types a casino address. The page doesn't open. They reload, then try another one. It doesn't open either.">
-  <source src="demo.webm" type="video/webm"><source src="demo.mp4" type="video/mp4"></video>
+  <source src="demo.mp4" type="video/mp4"></video>
  <button id="hold" type="button">Pause</button></div>
  <figcaption>This is what you see in Chrome. It says "No internet", but only the gambling site is closed. Everything else keeps working. The two addresses are made up.</figcaption></figure></div>
 <section class="loud" aria-labelledby="never"><div class="wrap">
@@ -137,17 +214,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <small>Three real customers, from the UK gambling regulator's case files: <a href="https://www.gamblingcommission.gov.uk/public-register/public-statement/detail/quinnbet-gibraltar-limited-public-statement">2026</a>, <a href="https://www.gamblingcommission.gov.uk/news/article/gbp10m-fine-for-online-operator-platinum-gaming-limited">2025</a>, <a href="https://www.gamblingcommission.gov.uk/news/article/gbp2m-fine-for-online-operator-spreadex-limited">2025</a>. All three companies had to pay for their failures. The 79% is from <a href="https://natcen.ac.uk/our-research/research/patterns-of-play/">139,152 UK online accounts</a>, 2018 to 2019. The counter spreads the <a href="https://www.prnewswire.com/news-releases/commercial-gaming-revenue-hits-78-7-billion-in-2025--driving-record-18-1-billion-in-gaming-taxes-nationwide-302697602.html">$78.72 billion US casinos and betting companies kept in 2025</a> over every second of the year.</small></div>
  <div class="end"><h3>It was never about your twenty. It's about your rent, your sleep, your health and your family's money.</h3>
   <p class="say" style="margin:0"><b>You're not weak.</b> You're one person against a building full of people who are paid to keep you there. So stop playing on their ground. Close the door, and keep the lights on at home.</p>
-  <a class="btn" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Lock the casinos</a>
+  <div class="get"><a class="btn pc" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Lock the casinos</a><a class="btn ph" href="https://betblocker.org/">Block this phone</a><button class="btn ph send" type="button">Send it to my computer</button></div>
   <p class="say" style="margin:0;font-size:1.1rem">Bad night? Losing money is not the end of you. <a href="https://www.gamblingtherapy.org/">Talk to someone free, in any country</a>. If you might hurt yourself, call your local emergency number or <a href="https://findahelpline.com/">find a helpline now</a>.</p>
   <small>Where this comes from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2658737/">near-misses and the brain</a> (Clark and others, 2009), <a href="https://uwaterloo.ca/news/what-does-winning-sound-you">losses dressed up as wins</a> (University of Waterloo), <a href="https://pubmed.ncbi.nlm.nih.gov/12649484/">dopamine and not knowing</a> (Fiorillo and others, 2003, in monkeys).</small></div>
 </div></section>
 <main class="wrap">
- <section class="check" aria-labelledby="try">
-  <h2 id="try">Would it stop this site?</h2>
-  <p>Type an address. This box runs the same rules as the app, and nothing you type leaves this page.</p>
-  <form id="f"><input id="site" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Site address" value="lucky-casino-77.com"><button class="btn" type="submit">Check</button></form>
-  <p id="answer" role="status"></p>
- </section>
  <section class="pair"><div class="read"><h2>Choose for good, if you can</h2>
   <p>"For good" is the one we recommend. There's no end date to wait for, and the app will never offer to take the block off.</p>
   <p>Not ready? Start with a week and add time. The app won't take it off early.</p>
@@ -163,7 +234,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <div class="read"><h2>What it can't do</h2><ul>
    <li>It can't catch everything. It stops about 70% of the 750,000 gambling addresses on public lists, including the popular ones. Most of the rest are throwaway copies.</li>
    <li>Opera ignores the name rules, and its built-in VPN can go around the list.</li>
-   <li>It covers this computer only. Your phone needs its own blocker.</li>
+   <li>It covers one computer. Your phone needs its own blocker, like <a href="https://betblocker.org/">BetBlocker</a>.</li>
    <li>Someone determined, with administrator rights, can undo it. That includes "for good". It puts time between you and the bet.</li>
    <li>A few harmless poker, betting or lottery news sites get blocked as well.</li></ul></div>
  </section>
@@ -200,13 +271,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
 <script src="rules.js"></script>
 <script>
 (function(){
- var f=document.getElementById('f'),i=document.getElementById('site'),a=document.getElementById('answer');
- function run(){
-  var h=i.value.trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/[\/?#:].*$/,'');
-  if(!/^[^\s.]+(\.[^\s.]+)+$/.test(h)){a.className='';a.textContent='Type a full address, like example.com.';return}
-  var stop=FindProxyForURL('',h)!=='DIRECT';
-  a.className=stop?'no':'';a.textContent=stop?h+' is blocked.':h+' stays open.';
- }
  var v=document.getElementById('film'),p=document.getElementById('hold');
  function label(){p.textContent=v.paused?'Play':'Pause'}
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}
@@ -218,19 +282,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
  var PAY=[[300,.0004],[50,.0045],[20,.01],[5,.035],[2,.09],[.5,.12]],N=200,S=30000,STEPS=150,box=document.getElementById('panes'),cells=[],timer=0;
  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  for(var n=0;n<N;n++)cells.push(box.appendChild(document.createElement('i')));
- function at(k){return Math.round(S*Math.pow(k/STEPS,2.2))}
- function play(){
-  var gone=[],left=[],k,j;for(k=0;k<=STEPS;k++)left.push(0);
-  for(j=0;j<N;j++){var m=100,d=0,c=1;left[0]+=100;
-   for(var q=1;q<=S;q++){if(!d){var u=Math.random();m-=1;for(var z=0;z<PAY.length;z++){if(u<PAY[z][1]){m+=PAY[z][0];break}u-=PAY[z][1]}if(m<1)d=q}
-    while(c<=STEPS&&at(c)<=q){left[c]+=m;c++}}
-   gone.push(d)}
-  return{gone:gone,left:left}}
- function show(g,k){var t=at(k),a=0;g.gone.forEach(function(d,j){var o=d&&d<=t;cells[j].className=o?'out':'';if(!o)a++});
+ var at=[],run_=0;for(var w=0;w<=STEPS;w++)at.push(Math.round(S*Math.pow(w/STEPS,2.2)));
+ /* Ten players at a time, so a slow phone stays smooth while the luck is drawn. */
+ function play(done){
+  var gone=[],left=[],k,j=0,id=++run_;for(k=0;k<=STEPS;k++)left.push(0);
+  (function some(){
+   if(id!==run_)return;
+   for(var stop=j+10;j<stop;j++){var m=100,d=0,c=1;left[0]+=100;
+    for(var q=1;q<=S;q++){if(!d){var u=Math.random();m-=1;for(var z=0;z<PAY.length;z++){if(u<PAY[z][1]){m+=PAY[z][0];break}u-=PAY[z][1]}if(m<1)d=q}
+     while(c<=STEPS&&at[c]<=q){left[c]+=m;c++}}
+    gone.push(d)}
+   j<N?setTimeout(some,0):done({gone:gone,left:left})})()}
+ function show(g,k){var t=at[k],a=0;g.gone.forEach(function(d,j){var o=d&&d<=t;cells[j].className=o?'out':'';if(!o)a++});
   document.getElementById('spins').textContent=t.toLocaleString('en-US');document.getElementById('still').textContent=a;
   document.getElementById('moral').innerHTML=a?'The few who are still lit? <b>Those are the ones in the adverts.</b> Give them more spins.':'<b>Nobody is left.</b> Same game, same odds, every light out.';
   var h=Math.round(N*100-g.left[k]);document.getElementById('took').textContent=(h<0?'-$':'$')+Math.abs(h).toLocaleString('en-US')}
- function go(){clearInterval(timer);var g=play(),k=0;if(still){show(g,STEPS);return}show(g,0);timer=setInterval(function(){show(g,++k);if(k>=STEPS)clearInterval(timer)},80)}
+ function go(){clearInterval(timer);cells.forEach(function(x){x.className=''});play(function(g){var k=0;if(still){show(g,STEPS);return}show(g,0);timer=setInterval(function(){show(g,++k);if(k>=STEPS)clearInterval(timer)},80)})}
  document.getElementById('again').addEventListener('click',go);
  document.documentElement.classList.add('js');
  var rows=document.querySelectorAll('.lies li');
@@ -238,7 +305,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.5});rows.forEach(function(x){io.observe(x)});
   var once=new IntersectionObserver(function(e){if(e[0].isIntersecting){once.disconnect();go()}},{threshold:.3});once.observe(box)
  }else{rows.forEach(function(x){x.classList.add('in')});go()}
- f.addEventListener('submit',function(e){e.preventDefault();run()});run();
+ document.querySelectorAll('.send').forEach(function(b){b.addEventListener('click',function(){
+  var u='__SITE__/';if(navigator.share)navigator.share({title:'Got It Twisted',text:'Open this on the computer to lock the casinos.',url:u}).catch(function(){});
+  else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied'});else location.href='mailto:?subject=Got%20It%20Twisted&body='+encodeURIComponent(u)})});
 })();
 </script>
 </body>

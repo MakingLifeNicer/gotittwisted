@@ -1,0 +1,19 @@
+name: Add a site to the block list
+description: A gambling site that Got It Twisted doesn't block yet.
+title: "Add site: "
+labels: ["add site"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us. A person checks every report. If the site is accepted, it goes into the next version of the app.
+
+        Please put only the site's name here, like `example.com`. Leave out anything about you: no account names, and no full links, because they can carry your details.
+  - type: input
+    id: site
+    attributes:
+      label: Site name
+      description: Just the name, like example.com.
+      placeholder: example.com
+    validations:
+      required: true
