@@ -1,0 +1,58 @@
+/*! © 2026 Got It Twisted. All rights reserved. gotittwisted.com/copyright/ */
+/* Got It Twisted: the shared look.
+   One rule: pink is the lie, black and white is the truth. Pink only ever marks what the casino says or
+   takes. Everything we say is ink on white, or white on ink, straight and still. Square corners, heavy
+   rules, our own letters (assets/straight.woff2, drawn by tools/make_type.py). */
+:root{
+ --paper:#fff;--card:#fff;--ink:#0b0b0d;--soft:#3d3d44;--quiet:#5e5e67;--line:#d8d8dc;--line2:#0b0b0d;
+ --pink:#ff6fae;--pink-bg:#ffe3ef;--kept:#0b0b0d;--kept-bg:#ededf0;--lost:#b0104f;--lost-bg:#ffe3ef;--sun:#ff6fae;--sun-bg:#ffe3ef;
+ --display:"Straight","Arial Black","Segoe UI Black",Impact,sans-serif;
+ --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color-scheme:light}
+@font-face{font-family:"Straight";src:url(straight.woff2) format("woff2");font-weight:400 900;font-stretch:100% 300%;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}a:hover{background:var(--pink);color:var(--ink);text-decoration-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+::selection{background:var(--pink);color:var(--ink)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--display);font-weight:400;font-stretch:112%;line-height:.98;letter-spacing:.002em;text-transform:uppercase}
+h1{font-size:clamp(3rem,9.4vw,7rem)}
+h2{font-size:clamp(1.95rem,4vw,3rem)}
+h3{font:700 1.25rem/1.25 var(--body);letter-spacing:-.01em}
+p,ul,ol,dl,dd,figure{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+/* top bar, the same on every page */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap;padding:14px 0}
+.name{display:flex;align-items:center;min-height:44px}.name:hover{background:none}
+.name img{display:block;width:auto;height:27px}
+.nav{display:flex;gap:4px 24px;flex-wrap:wrap}.nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.98rem;text-decoration:none}
+.nav a{border:solid transparent;border-width:4px 0}.nav a:hover{background:none;border-bottom-color:var(--pink)}.nav a[aria-current]{border-bottom-color:var(--ink)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;background:var(--ink);color:#fff;font:700 1.04rem/1.2 var(--body);text-decoration:none;padding:13px 24px;border-radius:0;border:2px solid var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.small{font-size:.94rem;color:var(--quiet)}
+.mono{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+/* cards and notes */
+.card{background:var(--card);border:2px solid var(--ink);padding:24px}
+.note{border-left:6px solid var(--line);padding:4px 0 4px 16px;color:var(--soft)}
+.note.warn{border-color:var(--pink)}.note.ok{border-color:var(--ink)}
+.tag{display:inline-block;font-size:.84rem;font-weight:700;padding:2px 9px;background:var(--kept-bg);color:var(--ink)}
+.tag.kept{background:var(--ink);color:#fff}.tag.lost{background:var(--pink);color:var(--ink)}.tag.sun{background:var(--pink-bg);color:var(--ink)}
+/* the ribbon: see ribbon.js. Without it, the lie is a pink label and the truth a black one. */
+.rib{position:relative;display:block;background:var(--ink);color:#fff;font-family:var(--display);font-weight:400;text-transform:uppercase;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rib.on{background:none;color:transparent;cursor:crosshair}
+.rib canvas{position:absolute;inset:0;width:100%;height:100%}
+footer.foot{border-top:2px solid var(--ink);margin-top:110px;padding:26px 0 48px;font-size:.96rem}
+footer.foot .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}footer.foot a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:560px){.name img{height:23px}.nav{gap:0 18px}.nav a{font-size:.93rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.bar,.nav,footer.foot,.noprint{display:none!important}body{background:#fff}}
+/* the short notice an admin can put on every page */
+.sitenote{background:var(--ink);color:#fff;text-align:center;font-weight:600;padding:12px 20px;overflow-wrap:anywhere}

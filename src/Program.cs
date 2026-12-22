@@ -14,7 +14,8 @@ using System.Windows.Media.Imaging;
 [assembly: AssemblyTitle("Got It Twisted")]
 [assembly: AssemblyProduct("Got It Twisted")]
 [assembly: AssemblyDescription("Blocks gambling sites and helps you keep the money")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyCopyright("\u00a9 2026 Got It Twisted. GPL-3.0. The name and logo are not covered.")]
+[assembly: AssemblyVersion("1.2.0.0")]
 
 namespace GotItTwisted
 {
@@ -89,6 +90,8 @@ namespace GotItTwisted
             engine = e;
             using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("Window.xaml")) Window = (Window)XamlReader.Load(s);
             for (int i = 0; i < Ideas.GetLength(0); i++) AddIdea(Ideas[i, 1]);
+            F<Label>("Brand").Content = Letters.Wordmark(18);
+            Say("Better", 23, 450, new SolidColorBrush(Color.FromRgb(0x0B, 0x0B, 0x0D)), "Put the bet somewhere better");
             // Hover shows the note by itself. This adds keyboard focus and a click.
             var info = F<Button>("PredictionsInfo"); var tip = (ToolTip)info.ToolTip;
             System.Windows.Automation.AutomationProperties.SetHelpText(info, ((TextBlock)tip.Content).Text);
@@ -111,6 +114,16 @@ namespace GotItTwisted
 
         T F<T>(string name) where T : class { return (T)Window.FindName(name); }
 
+        // A headline in our own letters. Screen readers get the words.
+        void Say(string name, double height, double width, Brush ink, params string[] lines)
+        {
+            var label = F<Label>(name); var stack = new StackPanel();
+            foreach (string line in lines)
+                stack.Children.Add(new System.Windows.Shapes.Path { Data = Letters.Line(line, width, height), Fill = ink, Height = height, Margin = new Thickness(0, stack.Children.Count > 0 ? height * .26 : 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left });
+            label.Content = stack;
+            System.Windows.Automation.AutomationProperties.SetName(label, string.Join(" ", lines));
+        }
+
         static decimal Number(string s)
         {
             decimal v;
@@ -124,7 +137,7 @@ namespace GotItTwisted
         {
             var row = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };
             row.Children.Add(new TextBlock { FontWeight = FontWeights.SemiBold, FontSize = 15 });
-            row.Children.Add(new TextBlock { Text = how, Foreground = new SolidColorBrush(Color.FromRgb(0x55, 0x5D, 0x80)), TextWrapping = TextWrapping.Wrap });
+            row.Children.Add(new TextBlock { Text = how, Foreground = new SolidColorBrush(Color.FromRgb(0x5E, 0x5E, 0x67)), TextWrapping = TextWrapping.Wrap });
             F<StackPanel>("Ideas").Children.Add(row);
         }
 
@@ -158,7 +171,7 @@ namespace GotItTwisted
             {
                 int day = Math.Max(1, (int)(now - (engine.Started ?? now)).TotalDays + 1);
                 bool over = engine.Until.HasValue && now >= engine.Until.Value;
-                F<TextBlock>("Status").Text = "Blocked. Day " + day + ".";
+                Say("Status", 36, 358, Brushes.White, "Blocked.", "Day " + day + ".");
                 F<TextBlock>("Detail").Text = engine.Permanent ? "Gambling sites are closed for good on this computer."
                     : over
                     ? "The time you chose is over. You can keep the block on or remove it."
@@ -172,7 +185,7 @@ namespace GotItTwisted
             }
             else
             {
-                F<TextBlock>("Status").Text = "Got it twisted? Lock the casinos.";
+                Say("Status", 36, 358, Brushes.White, "Got it twisted?", "Lock the casinos.");
                 F<TextBlock>("Detail").Text = "Block gambling sites on this computer. Every day you keep the block, a window in your house lights up.";
                 F<TextBlock>("PeriodLabel").Text = "Keep me blocked for";
                 block.Content = "Block gambling sites";
@@ -181,7 +194,7 @@ namespace GotItTwisted
             int lit = on ? Math.Min(30, Math.Max(1, (int)(now - (engine.Started ?? now)).TotalDays + 1)) : 0;
             var lights = F<System.Windows.Controls.Primitives.UniformGrid>("Lights").Children;
             for (int i = 0; i < lights.Count; i++)
-                ((System.Windows.Shapes.Rectangle)lights[i]).Fill = new SolidColorBrush(i < lit ? Color.FromRgb(0xFF, 0xCF, 0x70) : Color.FromRgb(0x22, 0x2A, 0x54));
+                ((System.Windows.Shapes.Rectangle)lights[i]).Fill = new SolidColorBrush(i < lit ? Colors.White : Color.FromRgb(0x17, 0x17, 0x1A));
             decimal weekly = Number(F<TextBox>("Weekly").Text);
             double days = on ? Math.Max(0, (now - (engine.Started ?? now)).TotalDays) : 0;
             F<TextBlock>("Kept").Text = weekly == 0 ? "See what you keep by not gambling"

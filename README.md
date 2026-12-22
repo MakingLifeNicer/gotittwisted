@@ -2,7 +2,7 @@
 
 A free Windows app that blocks gambling sites in your browsers, for a week or for good, and helps you keep the money.
 
-![The app window](site/app.png)
+![The app window](site/app.webp)
 
 **[Download GotItTwisted.exe](../../releases/latest/download/GotItTwisted.exe)** for Windows 10 and 11. Nothing to install.
 
@@ -52,7 +52,7 @@ Only download it from this GitHub project or [gotittwisted.com](https://gotittwi
 Get-FileHash .\GotItTwisted.exe
 ```
 
-The licence lets anyone copy and change the code. It doesn't cover the name Got It Twisted or the house logo, so please give your own version a different name and logo.
+The app's licence lets anyone copy and change its code. It doesn't cover the name Got It Twisted or the ribbon logo, so give your own version a different name and logo. The website has its own rules: see [Copyright and licence](#copyright-and-licence).
 
 ## Get support
 
@@ -64,8 +64,18 @@ Blocking is one step. [Gambling Therapy](https://www.gamblingtherapy.org/) gives
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-This uses the C# compiler that ships with Windows. `build.ps1 -Test` and then `tests\test.ps1` run the tests against a scratch copy (needs Node.js). `tools/build_lists.py` rebuilds the site list, and `video/render.py` rebuilds the homepage video.
+This uses the C# compiler that ships with Windows. `build.ps1 -Test` and then `tests\test.ps1` run the tests against a scratch copy (needs Node.js). `tools/build_lists.py` rebuilds the site list.
 
 ## Credits and licence
 
-GPL-3.0. The site list is made from [HaGeZi's DNS blocklists](https://github.com/hagezi/dns-blocklists) (GPL-3.0), [StevenBlack/hosts](https://github.com/StevenBlack/hosts) (MIT), [Sinfonietta/hostfiles](https://github.com/Sinfonietta/hostfiles) (MIT), [The Block List Project](https://github.com/blocklistproject/Lists) (Unlicense) and [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/BlockLists) (Unlicense), kept to sites in the [Tranco](https://tranco-list.eu) top million. The website font is Bricolage Grotesque (OFL).
+The app is GPL-3.0. The site list is made from [HaGeZi's DNS blocklists](https://github.com/hagezi/dns-blocklists) (GPL-3.0), [StevenBlack/hosts](https://github.com/StevenBlack/hosts) (MIT), [Sinfonietta/hostfiles](https://github.com/Sinfonietta/hostfiles) (MIT), [The Block List Project](https://github.com/blocklistproject/Lists) (Unlicense) and [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/BlockLists) (Unlicense), kept to sites in the [Tranco](https://tranco-list.eu) top million.
+
+## Copyright and licence
+
+© 2026 Got It Twisted.
+
+- **The Windows app** (`src/`, `data/`, `tests/`, `tools/`, `build.ps1` and `site/rules.js`) is free under the [GNU GPL, version 3](LICENSE). If you share a changed version, keep our copyright notice, say what you changed, and share your code under the same licence.
+- **The website** (the rest of `site/`) and the films are ours, all rights reserved. Please don't reuse the words, design, drawings or films without a written yes.
+- **The name Got It Twisted and the ribbon logo** are our marks. No licence here covers them.
+
+The details are in [NOTICE.md](NOTICE.md) and on [gotittwisted.com/copyright](https://gotittwisted.com/copyright/).

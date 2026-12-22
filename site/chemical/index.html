@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- © 2026 Got It Twisted. All rights reserved. gotittwisted.com/copyright/ -->
 <meta charset="utf-8">
+<meta name="copyright" content="© 2026 Got It Twisted">
+<link rel="canonical" href="__SITE__/chemical/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>"One more" is a chemical reaction</title>
 <meta name="description" content="What a bet does to your brain, one chemical at a time, with the studies behind it.">
@@ -10,107 +13,98 @@
 <meta property="og:type" content="article">
 <meta property="og:image" content="__SITE__/chemical/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
 <script>if(/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))document.documentElement.className='phone'</script>
 <style>
-/* One idea: the same atoms stay on screen and rebuild themselves into each chemical as you scroll. White page, ink type, each chemical in its own colour. */
-:root{--bg:#fff;--text:#121833;--soft:#4b5270;--quiet:#5d6380;--line:#e6e8ef;--c:#121833;--sun:#ffc63c;--display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color-scheme:light}
-@font-face{font-family:"Bricolage Grotesque";src:url(../bricolage.woff2) format("woff2");font-weight:400 700;font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:#fff radial-gradient(ellipse 70% 900px at 92% -10%,#fff1c7 0,#fff8e6 38%,#fff0 72%) no-repeat;color:var(--text);font:18px/1.6 var(--body)}
-a{color:inherit;text-underline-offset:3px;text-decoration-color:#b9bed0}a:hover{text-decoration-color:currentColor}
-:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
-h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
-h1,h2,h3{font-family:var(--display);font-weight:650;letter-spacing:-.035em;text-wrap:balance}
-.wrap{width:min(1180px,100% - 44px);margin-inline:auto}
-nav{position:absolute;inset:0 0 auto;z-index:2;padding:24px 0}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
-nav a{display:flex;align-items:center;gap:10px;min-height:44px}
-nav .home{font-family:var(--display);font-weight:650;color:var(--text);text-decoration:none}nav .more{color:var(--soft)}
-nav img{width:34px;height:34px}
+/* One idea: the same atoms stay on screen and rebuild themselves into each chemical as you scroll. Ink on white, each molecule on one pink disc. */
+:root{--text:var(--ink);--bg:#fff}
+body{font-size:18px}
+.top{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none}.top .bar{pointer-events:auto}
 #stage{position:sticky;top:0;height:100vh;height:100svh;z-index:0;pointer-events:none}
 #stage canvas{display:block;width:100%;height:100%}
 #tag{position:absolute;right:max(22px,calc(50vw - 590px));bottom:28px;width:min(50vw,600px);text-align:center;color:var(--soft);font-size:.95rem;transition:opacity .4s}
 .story{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
 .hero,.step{min-height:100vh;min-height:100svh;display:grid;align-content:center}
-.hero h1{font-size:clamp(3.3rem,10.5vw,8.6rem);line-height:.92;letter-spacing:-.05em;max-width:9em}
-.hero p{font-size:clamp(1.15rem,2vw,1.45rem);color:var(--soft);max-width:30em;margin-top:30px}
+.hero h1{font-size:clamp(3.4rem,12.4vw,10.6rem);line-height:.9;max-width:none}
+.hero p{font-size:clamp(1.15rem,2vw,1.45rem);max-width:30em;margin-top:30px}
 .step{padding:14vh 0}
 .step>div>*{max-width:33rem}
-.step .when{color:var(--soft);font-size:1.05rem}
-.step h2{font-size:clamp(2.4rem,5.6vw,4.7rem);line-height:.95;color:var(--k);margin:6px 0 22px;margin-left:-.04em}
-.step .hit{font-family:var(--display);font-weight:600;font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.22;letter-spacing:-.02em;margin-bottom:18px}
+.step .when{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:1rem;padding:4px 12px}
+.step h2{font-size:clamp(2.7rem,6.7vw,5.7rem);line-height:.92;max-width:none!important;margin:10px 0 24px}
+.step .hit{font-weight:700;font-size:clamp(1.4rem,2.3vw,1.8rem);line-height:1.25;letter-spacing:-.01em;margin-bottom:18px}
 .step p+p{margin-top:14px}.step .txt{color:var(--soft)}.step .txt b{color:var(--text);font-weight:600}
-.sure{margin-top:26px!important;padding-top:16px;border-top:1px solid var(--line);font-size:1rem;color:var(--soft)}
+.sure{margin-top:26px!important;padding-top:16px;border-top:2px solid var(--ink);font-size:1rem;color:var(--soft)}
 .sure b{color:var(--text);font-weight:650}
 .after{position:relative;z-index:1;background:var(--bg);padding:130px 0 110px;display:grid;gap:130px}
-.after h2{font-size:clamp(2.3rem,5.6vw,4.3rem);line-height:1;max-width:14em}
-.news li{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr);gap:8px 44px;padding:34px 0;border-top:1px solid var(--line)}
+.after h2{font-size:clamp(2.5rem,7vw,6rem);line-height:.94;max-width:15em}
+.news li{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr);gap:8px 44px;padding:34px 0;border-top:2px solid var(--ink)}
 .news{margin-top:46px}
-.news b.y{font-family:var(--display);font-weight:650;font-size:1.9rem;line-height:1.15;color:var(--text)}
-.news h3{font-size:clamp(1.35rem,2.5vw,1.8rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.news b.y{font-family:var(--display);font-weight:400;font-stretch:112%;font-size:2.7rem;line-height:.95}
+.news h3{font-size:clamp(1.3rem,2.2vw,1.6rem);margin-bottom:8px}
 .news p{color:var(--soft);max-width:42rem}
 .big{display:grid;gap:26px;justify-items:start}
 .big p{font-size:1.25rem;color:var(--soft);max-width:34em}.big p b{color:var(--text)}
-.btn{display:inline-block;background:var(--sun);color:var(--text);font-weight:650;text-decoration:none;padding:16px 28px;border-radius:12px;border:0;font-size:1.1rem;box-shadow:0 1px 0 rgba(18,24,51,.08),0 8px 20px -10px rgba(214,150,0,.55)}.btn:hover{box-shadow:0 1px 0 rgba(18,24,51,.08),0 12px 24px -10px rgba(214,150,0,.6)}
 #new{scroll-margin-top:60px}
-.src{color:var(--quiet);font-size:.95rem}.src h2{font-size:1.5rem;color:var(--text);letter-spacing:-.02em;margin-bottom:16px}
+.src{color:var(--quiet);font-size:.95rem}.src h2{font-size:2rem;color:var(--text);margin-bottom:18px}
 .src ul{display:grid;gap:8px;max-width:60em}.src p{max-width:60em;margin-top:20px}
 @media(max-width:860px){
- nav .more{display:none}
+ .top .nav a.more{display:none}
  #stage{height:38vh;height:38svh;background:var(--bg);z-index:2;box-shadow:0 14px 18px var(--bg)}
  #tag{right:0;left:0;bottom:2px;width:auto;font-size:.9rem}
  .story{margin-top:0}
  .hero{min-height:58vh;min-height:58svh;align-content:start;padding-top:20px}
  .step{min-height:0;padding:40px 0 22vh}
- nav{z-index:3;padding:14px 0}
+ .top{z-index:3}.top .bar{padding:10px 0}
  .news li{grid-template-columns:1fr}
  .after{gap:96px;padding:90px 0}
 }
 /* Phones can't run the Windows app, so they get a phone blocker and a way to send the link to a computer. */
-.ph,.btn.ph{display:none}.phone .pc,.phone .btn.pc{display:none}.phone .ph{display:block}.phone .btn.ph{display:inline-block}
-.btn.send{background:#fff;color:var(--text);border:1.5px solid #cdd1de;box-shadow:none}.btn.send:hover{border-color:var(--text)}
-.two-btn{display:flex;flex-wrap:wrap;gap:14px 22px}.btn.send{font-family:inherit;line-height:inherit;cursor:pointer}
+.ph,.btn.ph{display:none}.phone .pc,.phone .btn.pc{display:none}.phone .ph{display:block}.phone .btn.ph{display:inline-flex}
+.two-btn{display:flex;flex-wrap:wrap;gap:14px 22px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="home" href="../"><img src="../icon.png" alt="">Got It Twisted</a><a class="more" href="#new">The newest research</a></div></nav>
+<div class="top"><div class="wrap"><header class="bar"><a class="name" href="../"><img src="../assets/wordmark.svg" width="330" height="44" alt="Got It Twisted"></a>
+ <nav class="nav" aria-label="Site"><a href="../">Lock the casinos</a><a href="../records/">The records</a><a href="./" aria-current="page">The chemistry</a><a class="more" href="#new">The newest research</a></nav></header></div></div>
 <main>
 <div class="ride"><div id="stage" aria-hidden="true"><canvas id="c"></canvas><div id="tag"></div></div>
 <div class="story">
  <header class="hero" data-m=""><div class="wrap"><h1>"One more" is a chemical reaction.</h1>
   <p>You think you're choosing. Scroll through a single bet and meet the six chemicals that are in the room with you.</p></div></header>
 
- <section class="step" data-m="dopamine" style="--k:#a87200"><div class="wrap"><p class="when">Before the spin</p><h2>Dopamine</h2>
+ <section class="step" data-m="dopamine"><div class="wrap"><p class="when">Before the spin</p><h2>Dopamine</h2>
   <p class="hit">It isn't pleasure. It's "go and get it".</p>
   <p class="txt">In a famous monkey study, dopamine cells stayed busiest when a reward was a <b>coin flip</b>. A sure thing didn't do it. A sure loss didn't either. <b>Not knowing did.</b> A slot machine is not knowing, sold by the second.</p>
   <p class="txt">It gets darker. In one brain scan study, problem gamblers who were <b>losing</b> released more dopamine than other people who were losing.</p>
   <p class="sure"><b>How sure is the science? Fairly.</b> Drugs that copy dopamine can set off gambling problems in some people with Parkinson's. Exactly how it works is still argued over.</p></div></section>
 
- <section class="step" data-m="noradrenaline" style="--k:#d4402b"><div class="wrap"><p class="when">The reels are moving</p><h2>Noradrenaline</h2>
+ <section class="step" data-m="noradrenaline"><div class="wrap"><p class="when">The reels are moving</p><h2>Noradrenaline</h2>
   <p class="hit">Add one oxygen atom to dopamine and you get the alarm bell.</p>
   <p class="txt">Your body really does build one from the other. This one is the pounding heart and the tunnel vision.</p>
   <p class="txt">Researchers tested people playing blackjack in a real casino with <b>their own money</b>. Heart rate and noradrenaline climbed as soon as play began. In problem gamblers, they <b>stayed higher for the whole session</b>.</p>
   <p class="sure"><b>How sure? Fairly, but small.</b> That study had 29 people in it.</p></div></section>
 
- <section class="step" data-m="enkephalin" style="--k:#c4428f"><div class="wrap"><p class="when">A win lands</p><h2>Your own opioids</h2>
+ <section class="step" data-m="enkephalin"><div class="wrap"><p class="when">A win lands</p><h2>Your own opioids</h2>
   <p class="hit">Your brain makes its own version of the stuff in painkillers.</p>
   <p class="txt">This one is called met-enkephalin. It's part of the warm glow. But when scientists pushed the system in a scanner, people with a gambling problem released <b>less</b> of their own opioids than others did.</p>
   <p class="txt">One idea is that you need more and more to feel anything at all. That part isn't proven.</p>
   <p class="sure"><b>How sure? Getting there.</b> Medicines that block opioid receptors have the best support of any drugs tried for gambling, in a review of 16 trials. They also have side effects, so that's a talk to have with a doctor.</p></div></section>
 
- <section class="step" data-m="cortisol" style="--k:#4d8a12"><div class="wrap"><p class="when">The balance drops</p><h2>Cortisol</h2>
+ <section class="step" data-m="cortisol"><div class="wrap"><p class="when">The balance drops</p><h2>Cortisol</h2>
   <p class="hit">The stress hormone. Your body knows you're in trouble before you admit it.</p>
   <p class="txt">In regular gamblers, a casino session raised it. Then the trap closes: you feel awful, and the fastest way you know to stop feeling awful is <b>the thing that did it</b>.</p>
   <p class="sure"><b>How sure? Mixed.</b> The casino study had ten men in it. In another, where people only watched gambling videos, those with a gambling problem showed no rise at all.</p></div></section>
 
- <section class="step" data-m="serotonin" style="--k:#0e86a3"><div class="wrap"><p class="when">You should stop now</p><h2>Serotonin</h2>
+ <section class="step" data-m="serotonin"><div class="wrap"><p class="when">You should stop now</p><h2>Serotonin</h2>
   <p class="hit">Part of the brakes.</p>
   <p class="txt">Serotonin helps with patience and with holding back. In a 2021 scan study, people who took bigger risks to <b>escape a loss</b> had a different serotonin signal, deep in the brain.</p>
   <p class="txt">Trying to escape a loss has another name. You call it chasing.</p>
   <p class="sure"><b>How sure? Early days.</b> It was a small study, and it shows a link, not a cause.</p></div></section>
 
- <section class="step" data-m="glutamate" style="--k:#6f52e6"><div class="wrap"><p class="when">Three weeks later, a jingle plays</p><h2>Glutamate</h2>
+ <section class="step" data-m="glutamate"><div class="wrap"><p class="when">Three weeks later, a jingle plays</p><h2>Glutamate</h2>
   <p class="hit">The chemical of learning. It learned this too.</p>
   <p class="txt">Glutamate helps your brain wire things together: the sound, the colours, the time of night, the feeling. So one advert can wake the whole thing up <b>when you weren't even thinking about it</b>.</p>
   <p class="sure"><b>How sure? Early, but promising.</b> In a 2025 analysis of 253 patients, drugs that act on glutamate beat a dummy pill from the first check onwards.</p></div></section>
@@ -126,7 +120,7 @@ nav img{width:34px;height:34px}
  <section class="wrap big"><h2>You can't argue with a molecule. You can lock the door.</h2>
   <p><b>This isn't a weak character. It's a normal brain in a room built to use it.</b> Every trigger you remove is a fight you don't have to win. No site, no reels, no "so close".</p>
   <p>Talking helps as well. A review of 29 studies found that cognitive behavioural therapy reduces gambling in the short term. How long that lasts is less clear, so keep the help and the block going together.</p>
-  <div class="two-btn"><a class="btn pc" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Lock the casinos, free</a><a class="btn ph" href="https://betblocker.org/">Block this phone, free</a><button class="btn ph send" type="button">Send it to my computer</button></div>
+  <div class="two-btn"><a class="btn pc" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Lock the casinos, free</a><a class="btn ph" href="https://betblocker.org/">Block this phone, free</a><button class="btn alt ph send" type="button">Send it to my computer</button><a class="btn alt" href="../#money">Keep the money</a></div>
   <p style="font-size:1.05rem">Need a person? <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> is free in any country. If you might hurt yourself, call your local emergency number or <a href="https://findahelpline.com/">find a helpline now</a>.</p></section>
  <section class="wrap src"><h2>Sources</h2><ul>
   <li>Dopamine and uncertainty, in monkeys: <a href="https://pubmed.ncbi.nlm.nih.gov/12649484/">Fiorillo and others, 2003</a></li>
@@ -143,11 +137,12 @@ nav img{width:34px;height:34px}
   <p>Molecule shapes are from PubChem, drawn flat. The moving dust is only decoration. Many of these studies are small, and this page is not medical advice. If you take a Parkinson's medicine, don't stop it on your own. Talk to your doctor.</p></section>
 </div>
 </main>
+<footer class="foot"><div class="wrap"><span>© 2026 Got It Twisted. All rights reserved. The app's code is GPL-3.0.</span><a href="https://www.gamblingtherapy.org/">Talk to someone, free</a><a href="../copyright/">Copyright</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></div></footer>
 <script>
 (function(){
 var MOL={"dopamine":{"formula":"C8H11NO2","atoms":[["O",4.27,-2.4,1],["O",2.54,-1.41,1],["N",6.87,2.1,2],["C",6.0,0.59,2],["C",5.13,0.1,0],["C",6.0,1.59,2],["C",5.13,-0.91,1],["C",4.27,0.59,1],["C",4.27,-1.41,0],["C",3.4,0.1,1],["C",3.4,-0.91,0]],"bonds":[[0,8,1],[1,10,1],[2,5,1],[3,4,1],[3,5,1],[4,6,2],[4,7,1],[6,8,1],[7,9,2],[8,10,2],[9,10,1]]},"noradrenaline":{"formula":"C8H11NO3","atoms":[["O",3.4,-1.75,1],["O",2.54,1.75,1],["O",4.27,2.75,1],["N",5.13,-2.75,2],["C",4.27,-1.25,1],["C",4.27,-0.25,0],["C",5.13,-1.75,2],["C",3.4,0.25,1],["C",5.13,0.25,1],["C",3.4,1.25,0],["C",5.13,1.25,1],["C",4.27,1.75,0]],"bonds":[[0,4,1],[1,9,1],[2,11,1],[3,6,1],[4,5,1],[4,6,1],[5,7,2],[5,8,1],[7,9,1],[8,10,2],[9,11,2],[10,11,1]]},"enkephalin":{"formula":"C27H35N5O7S","atoms":[["S",10.66,-7.16,0],["O",8.06,-5.66,0],["O",11.53,-4.66,1],["O",5.46,-3.15,0],["O",10.66,-3.15,0],["O",2.87,1.34,0],["O",6.33,0.34,0],["O",2.87,7.34,1],["N",8.93,-4.16,1],["N",7.2,-3.15,1],["N",5.46,-1.16,1],["N",4.6,1.34,1],["N",4.6,3.35,2],["C",7.2,-4.16,1],["C",6.33,-4.66,2],["C",9.79,-4.66,1],["C",8.06,-4.66,0],["C",9.79,-5.66,2],["C",6.33,-5.66,0],["C",10.66,-6.16,2],["C",6.33,-2.65,0],["C",10.66,-4.16,0],["C",3.73,2.85,1],["C",5.46,-6.16,1],["C",7.2,-6.16,1],["C",2.87,3.35,2],["C",6.33,-1.66,2],["C",2.87,4.34,0],["C",3.73,1.84,0],["C",5.46,-7.16,1],["C",7.2,-7.16,1],["C",4.6,0.34,2],["C",6.33,-7.66,1],["C",5.46,-0.15,0],["C",3.73,4.84,1],["C",2,4.84,1],["C",3.73,5.84,1],["C",2,5.84,1],["C",11.53,-7.66,3],["C",2.87,6.34,0]],"bonds":[[0,19,1],[0,38,1],[1,16,2],[2,21,1],[3,20,2],[4,21,2],[5,28,2],[6,33,2],[7,39,1],[8,15,1],[8,16,1],[9,13,1],[9,20,1],[10,26,1],[10,33,1],[11,28,1],[11,31,1],[12,22,1],[13,14,1],[13,16,1],[14,18,1],[15,17,1],[15,21,1],[17,19,1],[18,23,2],[18,24,1],[20,26,1],[22,25,1],[22,28,1],[23,29,1],[24,30,2],[25,27,1],[27,34,2],[27,35,1],[29,32,2],[30,32,1],[31,33,1],[34,36,1],[35,37,2],[36,39,2],[37,39,1]]},"cortisol":{"formula":"C21H30O5","atoms":[["O",8.03,-1.86,1],["O",4.79,-1.11,1],["O",9.05,-2.49,0],["O",10.87,-1.68,1],["O",2,2.45,0],["C",7.39,-0.61,0],["C",7.39,0.39,1],["C",6.53,0.89,1],["C",5.66,0.39,1],["C",8.34,-0.91,0],["C",6.53,-1.11,2],["C",4.75,0.9,0],["C",5.66,-0.61,1],["C",8.34,0.7,2],["C",8.92,-0.11,2],["C",6.54,1.94,2],["C",7.39,-1.61,3],["C",4.74,1.94,0],["C",5.65,2.46,2],["C",3.82,0.34,2],["C",4.76,-0.1,3],["C",9.15,-1.5,0],["C",2.88,0.86,2],["C",3.81,2.49,1],["C",2.87,1.95,0],["C",10.06,-1.09,2]],"bonds":[[0,9,1],[1,12,1],[2,21,2],[3,25,1],[4,24,2],[5,6,1],[5,9,1],[5,10,1],[5,16,1],[6,7,1],[6,13,1],[7,8,1],[7,15,1],[8,11,1],[8,12,1],[9,14,1],[9,21,1],[10,12,1],[11,17,1],[11,19,1],[11,20,1],[13,14,1],[15,18,1],[17,18,1],[17,23,2],[19,22,1],[21,25,1],[22,24,1],[23,24,1]]},"serotonin":{"formula":"C10H12N2O","atoms":[["O",2.54,-0.01,1],["N",6.08,1.79,1],["N",7.68,-1.92,2],["C",6.08,0.18,0],["C",5.13,0.49,0],["C",6.39,-0.77,2],["C",5.13,1.49,0],["C",6.66,0.99,1],["C",7.37,-0.97,2],["C",4.27,-0.01,1],["C",4.27,1.99,1],["C",3.4,0.49,0],["C",3.4,1.49,1]],"bonds":[[0,11,1],[1,6,1],[1,7,1],[2,8,1],[3,4,1],[3,5,1],[3,7,2],[4,6,2],[4,9,1],[5,8,1],[6,10,1],[9,11,2],[10,12,2],[11,12,1]]},"glutamate":{"formula":"C5H9NO4","atoms":[["O",5.46,-1.06,1],["O",2,1.94,1],["O",4.6,-2.56,0],["O",3.73,1.94,0],["N",2.87,-1.56,2],["C",3.73,-0.06,2],["C",3.73,-1.06,1],["C",2.87,0.44,2],["C",4.6,-1.56,0],["C",2.87,1.44,0]],"bonds":[[0,8,1],[1,9,1],[2,8,2],[3,9,2],[4,6,1],[5,6,1],[5,7,1],[6,8,1],[7,9,1]]}};
 var NAME={dopamine:'Dopamine',noradrenaline:'Noradrenaline',enkephalin:'Met-enkephalin',cortisol:'Cortisol',serotonin:'Serotonin',glutamate:'Glutamate (glutamic acid)'};
-var COL={'':'#a9aec6',dopamine:'#a87200',noradrenaline:'#d4402b',enkephalin:'#c4428f',cortisol:'#4d8a12',serotonin:'#0e86a3',glutamate:'#6f52e6'};
+var INK=[11,11,13],PINK='#ff6fae',disc=0;
 var cv=document.getElementById('c'),x=cv.getContext('2d'),tag=document.getElementById('tag'),W,H,D,N=64,P=[],now='',bond=0,quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rnd(i,k){var v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)}
 for(var i=0;i<N;i++)P.push({x:0,y:0,hx:rnd(i,1),hy:rnd(i,2),s:rnd(i,3),a:-1});
@@ -166,17 +161,16 @@ function text(a,g,n){ // which side the hydrogens go: away from the neighbour
  if(a[0]==='C')return null;var h=a[3],sub=h>1?'₀₁₂₃₄'[h]:'',H1=h?'H'+sub:'',dx=0;
  g.bonds.forEach(function(b){if(b[0]===n)dx+=g.atoms[b[1]][1]-a[1];if(b[1]===n)dx+=g.atoms[b[0]][1]-a[1]});
  return{t:dx>.1?H1+a[0]:a[0]+H1,al:H1?(dx>.1?'right':'left'):'center'}}
-var last=0,color=[169,174,198];
-function hex(c){return[1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}
+var last=0;
 function draw(t){
- var dt=Math.min(50,t-last||16);last=t;var e=quiet?1:1-Math.pow(.0016,dt/1000),c=hex(COL[now]);
- color=color.map(function(v,i){return v+(c[i]-v)*(quiet?1:.06)});var col='rgb('+color.map(Math.round)+')',g=now&&MOL[now],far=0;
- P.forEach(function(p){var q;if(p.a>=0)q=g.pos[p.a];else{var w=quiet?0:t/9000;q=[(((now&&W>860?.5+p.hx*.5:p.hx)+Math.sin(w+p.s*9)*.03)*1.1-.05)*W,((p.hy+Math.cos(w*1.2+p.s*7)*.04)*1.1-.05)*H]}
+ var dt=Math.min(50,t-last||16);last=t;var e=quiet?1:1-Math.pow(.0016,dt/1000),col='rgb('+INK+')',g=now&&MOL[now],far=0;
+ P.forEach(function(p){var q;if(p.a>=0)q=g.pos[p.a];else{var w=quiet?0:t/9000;q=[(((now&&W>860?.5+p.hx*.5:p.hx)+Math.sin(w+p.s*9)*.03)*1.1-.05)*W,(((now||W<=860?p.hy:p.hy<.3?p.hy*.7:.76+(p.hy-.3)*.32)+Math.cos(w*1.2+p.s*7)*(now?.04:.02))*1.1-.05)*H]}
   var f=p.a>=0||quiet?e:e*.45;if(!p.on){p.x=q[0];p.y=q[1];p.on=1}p.x+=(q[0]-p.x)*f;p.y+=(q[1]-p.y)*f;if(p.a>=0)far=Math.max(far,Math.abs(q[0]-p.x)+Math.abs(q[1]-p.y))});
  bond=quiet?1:far<14?Math.min(1,bond+dt/420):Math.max(0,bond-dt/150);
  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
- if(g){var b=box(),r=x.createRadialGradient(b.x,b.y,0,b.x,b.y,Math.max(b.w,b.h)*.75);r.addColorStop(0,'rgba('+color.map(Math.round)+',.13)');r.addColorStop(1,'rgba('+color.map(Math.round)+',0)');x.fillStyle=r;x.fillRect(0,0,W,H)}
- x.fillStyle=col;P.forEach(function(p){if(p.a<0){x.globalAlpha=(.16+p.s*.3)*(g?1:.7);x.beginPath();x.arc(p.x,p.y,1.4+p.s*2.6,0,7);x.fill()}});x.globalAlpha=1;
+ disc+=((g?1:0)-disc)*(quiet?1:Math.min(1,dt/170));
+ if(disc>.01){var b=box();x.fillStyle=PINK;x.beginPath();x.arc(b.x,b.y,Math.min(W*(W>860?.27:.6),b.h*(W>860?.66:.62))*disc,0,7);x.fill()}
+ x.fillStyle=PINK;P.forEach(function(p){if(p.a<0){x.globalAlpha=1;x.beginPath();x.arc(p.x,p.y,(g?1.6:3)+p.s*(g?3:9),0,7);x.fill()}});x.globalAlpha=1;
  if(!g)return;
  var k=g.k,L=g.atoms.map(function(a,n){return text(a,g,n)}),fs=Math.max(11,k*.46);x.strokeStyle=col;x.lineCap='round';x.lineWidth=Math.max(1.6,k*.06);x.globalAlpha=bond;
  x.beginPath();g.bonds.forEach(function(b){var p=g.own[b[0]],q=g.own[b[1]],dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,s=L[b[0]]?fs*.62:0,f=L[b[1]]?fs*.62:0;
@@ -184,7 +178,7 @@ function draw(t){
   if(b[2]===2){var sx=0;g.bonds.forEach(function(o){[[0,1],[1,0]].forEach(function(z){if(o!==b&&(o[z[0]]===b[0]||o[z[0]]===b[1])){var m=g.own[o[z[1]]];sx+=Math.sign((m.x-p.x)*-uy+(m.y-p.y)*ux)}})});var o=(sx<0?-1:1)*k*.16,i=k*.1;
    x.moveTo(ax-uy*o+ux*i,ay+ux*o+uy*i);x.lineTo(bx-uy*o-ux*i,by+ux*o-uy*i)}});x.stroke();
  x.globalAlpha=1;g.atoms.forEach(function(a,n){var p=g.own[n],l=L[n];if(!l||bond<.4){x.fillStyle=col;x.beginPath();x.arc(p.x,p.y,l?4.5:Math.max(1.2,3.6*(1-bond*.6)),0,7);x.fill()}
-  if(l){x.globalAlpha=bond;x.font='650 '+fs+'px "Bricolage Grotesque","Segoe UI",sans-serif';x.textBaseline='middle';x.fillStyle='#121833';var w1=x.measureText(a[0]).width/2;x.textAlign=l.al;x.fillText(l.t,p.x+(l.al==='left'?-w1:l.al==='right'?w1:0),p.y+fs*.04);x.globalAlpha=1}})}
+  if(l){x.globalAlpha=bond;x.font='700 '+fs+'px "Segoe UI",system-ui,sans-serif';x.textBaseline='middle';x.fillStyle='#0b0b0d';var w1=x.measureText(a[0]).width/2;x.textAlign=l.al;x.fillText(l.t,p.x+(l.al==='left'?-w1:l.al==='right'?w1:0),p.y+fs*.04);x.globalAlpha=1}})}
 var secs=[].slice.call(document.querySelectorAll('[data-m]')),story=document.querySelector('.story');
 function pick(){var y=W>860?H*.5:innerHeight*.62,best='';secs.forEach(function(s){if(s.getBoundingClientRect().top<y)best=s.getAttribute('data-m')});set(best)}
 function loop(t){if(story.getBoundingClientRect().bottom>-50)draw(t);requestAnimationFrame(loop)}
