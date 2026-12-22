@@ -17,7 +17,7 @@
 .daysq{display:grid;grid-template-columns:repeat(15,1fr);gap:clamp(3px,.4vw,6px)}.daysq i{aspect-ratio:1;border:2px solid var(--ink)}.daysq i.d{background:var(--ink)}
 .slip .no{border:2px solid var(--line);color:var(--quiet);font-weight:600;text-align:center;padding:9px}
 .ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px clamp(32px,5vw,72px);padding-top:clamp(48px,6vw,84px);align-items:start}.ask h2{margin-bottom:10px}
-.then{margin-top:24px}.then{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px clamp(32px,5vw,72px);align-items:center;border:2px solid var(--ink);padding:clamp(22px,2.8vw,36px);width:min(1180px,100% - 40px)}.then h2{margin-bottom:10px}
+.then{margin-top:24px}.then{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px clamp(32px,5vw,72px);align-items:center;border:2px solid var(--ink);padding:clamp(22px,2.8vw,36px);width:min(1180px,100% - 40px)}.then h2{margin-bottom:10px}.then .get{margin-top:20px}.chatty{display:grid;gap:14px;align-content:start}
 @media(max-width:860px){.then{grid-template-columns:minmax(0,1fr)}}
 /* everything there is to get */
 .all{padding-top:clamp(60px,7vw,100px)}.all ul{list-style:none;padding:0;margin-top:22px;border-top:2px solid var(--ink)}
