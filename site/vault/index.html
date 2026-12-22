@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- © 2026 Got It Twisted. All rights reserved. gotittwisted.com/copyright/ -->
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Got It Twisted">
+<link rel="canonical" href="__SITE__/vault/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock the money · Got It Twisted</title>
+<meta name="description" content="Put money you would gamble where you can't reach it until a date you choose. No account, no fee, no way to open it early.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="vault.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the vault</a>
+<div class="wrap">
+ <header class="bar"><a class="name" href="../"><img src="../assets/wordmark.svg" width="330" height="44" alt="Got It Twisted"></a>
+  <nav class="nav" aria-label="Site"><a href="../">Lock the casinos</a><a href="../vault/" aria-current="page">Lock the money</a><a href="../records/">The records</a><a href="../chemical/">The chemistry</a></nav></header>
+</div>
+<main id="main" class="wrap vault">
+ <section class="intro">
+  <h1>Lock the money</h1>
+  <p class="lead">Move money you would gamble into a lock and pick the day it comes back: all at once, or as an allowance in equal parts. Until then there is no button, no support line and no key that opens it. Nobody can open it early, including us.</p>
+  <div class="notopen" id="notopen"><b>It isn't open yet.</b> The lock is built and tested on our own computers, but it isn't on any public network. You can watch it, read it and see the risks. You can't lock real money with it today.</div>
+  <ul class="facts">
+   <li><b>No account.</b> Your crypto wallet talks to the contract directly. We never see or hold your money.</li>
+   <li><b>No fee.</b> The contract has no way to charge one. You pay only the network's own fee.</li>
+   <li><b>No owner.</b> Nobody can change, pause or empty the contract. Not us, not anyone.</li>
+  </ul>
+  <p class="small review"><b>Review status:</b> no outside review of the contract has happened yet. So far it has been tested only by its own authors. <a href="TwistedVault.sol">Read the contract</a> (one file) and <a href="by-hand.html">how to use it without this page</a>.</p>
+ </section>
+
+ <section class="lockfilm" aria-labelledby="film-h">
+  <video controls playsinline preload="none" poster="lock.jpg" width="864" height="1080" aria-label="A 30-second film. Money goes into the lock, someone tries to open it early and can't, and after a week it comes back."><source src="lock.mp4" type="video/mp4"></video>
+  <div><h2 id="film-h">How a lock works</h2><ol><li><b>Pick an amount and a day.</b> Everything at once, or in equal parts like an allowance.</li><li><b>Check every line and sign.</b> The money moves from your wallet into the lock.</li><li><b>Wait.</b> There's no early button. You can add money or make it longer, never shorter.</li><li><b>On the day, press Release.</b> It goes to the address you chose, and nowhere else.</li></ol></div>
+ </section>
+
+ <section class="warn card" aria-labelledby="warn-h">
+  <h2 id="warn-h">Read this first</h2>
+  <ul>
+   <li><b>Do not lock rent, food, debt payments or borrowed money.</b> You will not be able to get it back for an emergency.</li>
+   <li><b>Start small.</b> Lock a little for a short time first, and see how it feels.</li>
+   <li><b>If you lose your wallet, the money is gone.</b> It is paid only to the address you choose here, and nobody can change that address.</li>
+   <li><b>Nobody can unlock it early. Anyone who says they can is a thief.</b> We will never message you, and there is no "recovery service".</li>
+   <li><b>It does not grow.</b> The money sits there. You get back the same number of coins you put in, no more. Their price can fall while they are locked. A dollar stablecoin is meant to keep its value, but it depends on the company behind it.</li>
+   <li><b>Stablecoins can be frozen by the company that issues them.</b> If that company freezes the address it pays to, or this contract, the money waits until they lift it. Nobody here can undo that either.</li>
+  </ul>
+  <p class="small"><a href="../risks/">Every risk we know of</a> is on one page, and <a href="../terms/">the terms</a> apply. You have to be 18 or older.</p>
+ </section>
+
+ <section class="step card" id="wallet" aria-labelledby="wallet-h">
+  <h2 id="wallet-h"><span class="num">1</span>Your wallet</h2>
+  <div id="wallet-body">
+   <p id="wallet-msg">Looking for a wallet in this browser…</p>
+   <div id="wallet-list" class="choices"></div>
+  </div>
+  <details class="small"><summary>Which wallets work, on a phone too?</summary>
+   <p>Any wallet that adds itself to the browser works: browser extensions on a computer, and on a phone, wallet apps that have their own built-in browser (open this page from inside the wallet app). Ordinary phone browsers have no wallet in them, and we do not use relay services that need an account, so "scan a QR code" connections are not offered.</p></details>
+ </section>
+
+ <form class="step card" id="make" aria-labelledby="make-h" novalidate hidden>
+  <h2 id="make-h"><span class="num">2</span>What to lock, and until when</h2>
+  <fieldset><legend>Money</legend>
+   <div class="row"><label for="asset">Asset</label><select id="asset"></select></div>
+   <div class="row" id="custom-row" hidden><label for="custom">Token address</label><input id="custom" class="mono" autocomplete="off" spellcheck="false" placeholder="0x…"></div>
+   <div class="row"><label for="amount">Amount</label><input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00"><span class="small" id="balance"></span></div>
+  </fieldset>
+  <fieldset><legend>When it comes back</legend>
+   <div class="radios"><label><input type="radio" name="kind" value="once" checked> All on one day</label><label><input type="radio" name="kind" value="allowance"> As an allowance, in equal parts</label></div>
+   <div class="row"><label for="day" id="day-label">The day</label><input id="day" type="date"><input id="time" type="time" value="12:00" aria-label="Time of day"></div>
+   <div id="allow-rows" hidden>
+    <div class="row"><label for="every">One part every</label><input id="every" type="number" min="1" max="365" value="7" inputmode="numeric"><span>days</span></div>
+    <div class="row"><label for="parts">Number of parts</label><input id="parts" type="number" min="2" max="1827" value="4" inputmode="numeric"></div>
+   </div>
+   <p class="small" id="when-sum"></p>
+  </fieldset>
+  <fieldset><legend>Who gets it back</legend>
+   <div class="radios"><label><input type="radio" name="to" value="me" checked> My own address</label><label><input type="radio" name="to" value="other"> Someone else's address</label></div>
+   <div class="row" id="to-row" hidden><label for="toaddr">Their address</label><input id="toaddr" class="mono" autocomplete="off" spellcheck="false" placeholder="0x…"></div>
+   <p class="small">This address can never be changed. Use a normal wallet address you control, not an exchange deposit address.</p>
+  </fieldset>
+  <p class="err" id="make-err" role="alert"></p>
+  <button class="btn" type="submit">Check it</button>
+ </form>
+
+ <section class="step card" id="review" aria-labelledby="review-h" hidden>
+  <h2 id="review-h" tabindex="-1"><span class="num">3</span>Check every line</h2>
+  <dl class="sum" id="sum"></dl>
+  <p class="final">After you sign, <b>there is no undo.</b> Not you, not the person it pays, not us: nobody can take any of it out before the dates above.</p>
+  <div class="row confirm"><label for="confirm">To go on, type <b id="phrase"></b></label><input id="confirm" autocomplete="off" spellcheck="false" autocapitalize="none"></div>
+  <p class="err" id="review-err" role="alert"></p>
+  <div class="actions"><button class="btn" id="go" type="button" disabled>Lock it</button><button class="btn alt" id="back" type="button">Change something</button></div>
+ </section>
+
+ <section class="step card" id="progress" aria-labelledby="progress-h" hidden>
+  <h2 id="progress-h" tabindex="-1">Locking</h2>
+  <ol class="ticks" id="ticks"></ol>
+  <p id="progress-msg" role="status" aria-live="polite"></p>
+  <div class="actions"><button class="btn alt" id="retry" type="button" hidden>Try again</button></div>
+ </section>
+
+ <section class="step card" id="receipt" aria-labelledby="receipt-h" hidden>
+  <h2 id="receipt-h" tabindex="-1">Locked</h2>
+  <dl class="sum" id="rsum"></dl>
+  <p class="small">Keep this. With the lock number and the network, anyone can release the money to the recipient once it is due, even if this page is gone.</p>
+  <div class="actions noprint"><button class="btn" id="save" type="button">Save the receipt</button><button class="btn alt" id="print" type="button">Print</button><button class="btn alt" id="another" type="button">Lock more</button></div>
+ </section>
+
+ <section class="mine" id="mine" aria-labelledby="mine-h" hidden>
+  <div class="mine-head"><h2 id="mine-h">Your locks</h2><button class="btn alt" id="reload" type="button">Refresh</button></div>
+  <p class="small">Read straight from the network. This page keeps no list of your locks.</p>
+  <h3>Locks you made</h3>
+  <div id="by" class="locks"></div>
+  <h3>Locks that pay you</h3>
+  <p class="small">Anyone can make a lock that pays any address, so this list can include locks you did not ask for. They cannot take anything from you.</p>
+  <div id="for" class="locks"></div>
+ </section>
+
+ <section class="how" aria-labelledby="how-h">
+  <h2 id="how-h">Questions</h2>
+  <details><summary>Can I get it out early if something terrible happens?</summary><p>No. There is no early exit, no penalty exit and no emergency path, by design: if there were one, a bad night would find it. This is why the page asks you not to lock money you need to live on.</p></details>
+  <details><summary>What happens on the day?</summary><p>The money becomes due. Anyone can press "Release" (you, the person it pays, a friend), and it always goes to the address fixed at the start. Nothing happens by itself: until someone releases it, it simply stays due, in the lock.</p></details>
+  <details><summary>Can I change my mind about the date?</summary><p>Only to make it later, or to add more money. The person who made the lock can push the next date later or add parts to an allowance, up to five years from the day it was made. Nothing can make it shorter.</p></details>
+  <details><summary>Why five years at most?</summary><p>A lock longer than that is closer to throwing money away than to saving it, and a ceiling also catches a mistyped year.</p></details>
+  <details><summary>What if this site disappears?</summary><p>The lock does not depend on it. The contract lives on the network. <a href="by-hand.html">Here is how to release a lock from a block explorer</a>, with no site at all. Print it if you like.</p></details>
+  <details><summary>What does it cost?</summary><p>Only the network's own fee for each transaction, which goes to the network, not to us. On most networks it is a few cents or less; on Ethereum it can be more. The page shows an estimate before you sign.</p></details>
+ </section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Got It Twisted. All rights reserved. The app and add-on are GPL-3.0.</span><a href="by-hand.html">Use it without this page</a><a href="TwistedVault.sol">The contract</a><a href="../risks/">Risks</a><a href="../copyright/">Copyright</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></div></footer>
+<script src="contract.js"></script>
+<script src="chains.js"></script>
+<script src="vault.js"></script>
+</body>
+</html>

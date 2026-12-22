@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Closed by Got It Twisted</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<main class="grid">
+ <section class="night">
+  <p class="brand"><img src="wordmark-white.svg" alt="Got It Twisted" width="184" height="22"></p>
+  <h1 id="blockedTitle">This gambling site is closed.</h1>
+  <p class="soft">You asked this browser to keep gambling sites shut, and it did. The urge is real, and it passes. Give it a few minutes.</p>
+  <svg id="house" viewBox="0 0 248 234" role="img" aria-label="A house with one window lit for each day"></svg>
+  <p id="dayLine" class="soft"></p>
+ </section>
+ <section class="day">
+  <h2>Put the bet somewhere better</h2>
+  <label class="field">I was about to bet <input id="amount" value="20" maxlength="7" inputmode="decimal" aria-label="Amount you were about to bet"></label>
+  <ul id="ideas" class="ideas"></ul>
+  <div class="wait"><button id="wait" class="give" type="button">Wait 20 minutes</button><p id="waitText">Most urges pass if you give them time.</p></div>
+  <p><a href="https://gotittwisted.com/#money" target="_blank" rel="noopener">More ideas for the money</a></p>
+  <p>Need to talk? <a href="https://www.gamblingtherapy.org/" target="_blank" rel="noopener">Free help in any country</a></p>
+ </section>
+</main>
+<script src="block.js"></script>
+<script src="ui.js"></script>
+<script src="blocked.js"></script>
+</body>
+</html>

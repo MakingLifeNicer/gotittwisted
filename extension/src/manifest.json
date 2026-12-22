@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Got It Twisted",
+  "version": "1.1.0",
+  "description": "Blocks gambling sites in this browser, for a week or for good, and helps you keep the money. Weaker than the Windows app: it covers this browser only.",
+  "homepage_url": "https://gotittwisted.com/",
+  "icons": { "48": "icon.png", "96": "icon.png", "128": "icon.png" },
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["*://*/*"],
+  "background": { "scripts": ["block.js", "background.js"], "service_worker": "background.js" },
+  "action": { "default_title": "Got It Twisted", "default_popup": "panel.html?popup", "default_icon": { "48": "icon.png", "96": "icon.png" } },
+  "options_ui": { "page": "panel.html", "open_in_tab": true },
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "gambling", "enabled": true, "path": "rules/gambling.json" },
+      { "id": "gambling_pages", "enabled": true, "path": "rules/gambling_pages.json" },
+      { "id": "gambling_pages_plain", "enabled": false, "path": "rules/gambling_pages_plain.json" },
+      { "id": "predictions", "enabled": false, "path": "rules/predictions.json" },
+      { "id": "predictions_pages", "enabled": false, "path": "rules/predictions_pages.json" },
+      { "id": "predictions_pages_plain", "enabled": false, "path": "rules/predictions_pages_plain.json" },
+      { "id": "predictions_allow", "enabled": true, "path": "rules/predictions_allow.json" }
+    ]
+  },
+  "web_accessible_resources": [{ "resources": ["blocked.html"], "matches": ["*://*/*"] }],
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "extension@gotittwisted.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  }
+}

@@ -1,0 +1,52 @@
+/*! © 2026 Got It Twisted. All rights reserved. gotittwisted.com/copyright/ */
+/* The vault app: one column, big targets, every step a card. */
+.vault{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:40px}
+.intro{position:relative;isolation:isolate;display:grid;gap:20px;padding:clamp(36px,6vw,76px) 0 clamp(36px,5vw,60px);margin-bottom:22px;color:#fff}.intro>*{max-width:740px}
+.intro:before{content:"";position:absolute;inset:0 -100vmax;background:var(--ink);z-index:-1}
+.intro h1{max-width:none;font-size:clamp(2.8rem,8vw,6.4rem);line-height:1;letter-spacing:-.035em}
+.intro .small{color:#cfcfd6}
+.lead{font-size:1.25rem;line-height:1.5;max-width:36em}
+.facts{list-style:none;padding:0;display:grid;gap:8px}.facts b{font-weight:650}
+.review{max-width:44em}
+.warn.card{border:0;background:var(--pink);color:var(--ink);padding:clamp(24px,4vw,44px)}.warn h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}.warn a:hover{background:var(--ink);color:#fff}.warn ul{padding-left:1.1em;display:grid;gap:8px;margin-top:12px}
+.step{display:grid;gap:18px;max-width:760px}
+.step h2{display:flex;align-items:center;gap:14px;font-size:1.8rem}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--ink);color:#fff;font:700 1rem var(--body);flex:none}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0 0;display:grid;gap:12px;min-width:0}
+legend{font-weight:650;padding:0 8px 0 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.row label{min-width:9.5em;font-weight:500}
+input,select{font:inherit;font-size:1.05rem;padding:11px 13px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);min-height:48px;min-width:0;max-width:100%}
+#amount{width:11em}#every,#parts{width:6em}#custom,#toaddr{flex:1 1 22em}
+.radios{display:flex;flex-wrap:wrap;gap:8px 22px}.radios label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.radios input{min-height:0;width:20px;height:20px;accent-color:var(--ink)}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.choices img{width:22px;height:22px}
+.err{color:var(--lost);font-weight:600}.err:empty{display:none}
+.sum{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:10px 18px;border-top:1px solid var(--line);padding-top:16px}
+.sum dt{color:var(--quiet)}.sum dd{font-weight:600;overflow-wrap:anywhere}
+.sum dd .small{font-weight:400;display:block}
+.final{font-size:1.15rem;background:var(--lost-bg);padding:16px 18px}
+.confirm label{min-width:0}.confirm b{font-family:var(--mono);background:var(--sun-bg);padding:1px 6px}.confirm input{flex:1 1 16em}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.ticks{display:grid;gap:8px;padding-left:1.3em}.ticks li.done{color:var(--kept)}.ticks li.now{font-weight:650}.ticks li.bad{color:var(--lost)}
+.mine{display:grid;gap:14px}.mine-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mine h3{margin-top:10px}
+.locks{display:grid;gap:12px}
+.lock{display:grid;gap:8px;background:var(--card);border:2px solid var(--ink);padding:18px 20px}
+.lock .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.lock .amt{font-size:1.55rem;font-weight:700;line-height:1.1}
+.lock .meta{color:var(--soft);font-size:.95rem}
+.lock details{font-size:.95rem}.lock details .row{margin-top:8px}
+.how{display:grid;gap:4px;max-width:760px;margin-top:20px}.how h2{margin-bottom:10px}
+.how details,.step details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.how details p{color:var(--soft);margin-top:8px;max-width:40em}
+@media(max-width:600px){.row label{min-width:100%}.sum{grid-template-columns:1fr;gap:2px}.sum dd{margin-bottom:10px}.intro{padding-top:12px}#amount{width:100%}}
+@media print{.intro:before{display:none}.intro{color:var(--ink)}.warn,.how,.intro .facts,#wallet,#make,#review,#progress,#mine{display:none!important}.card{border:0;padding:0}}
+/* not open yet, and the film */
+.notopen{border-left:6px solid var(--pink);padding:2px 0 2px 18px}.notopen b{display:block;font-size:1.2rem}
+.lockfilm{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px clamp(28px,5vw,64px);align-items:center}
+.lockfilm video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--ink)}.lockfilm h2{margin-bottom:14px}.lockfilm ol{display:grid;gap:12px;padding-left:1.3em}
+@media(max-width:760px){.lockfilm{grid-template-columns:minmax(0,1fr)}}
+.warn .small{color:var(--ink)}

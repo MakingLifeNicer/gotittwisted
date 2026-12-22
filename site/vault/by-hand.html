@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- © 2026 Got It Twisted. All rights reserved. gotittwisted.com/copyright/ -->
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Got It Twisted">
+<link rel="canonical" href="__SITE__/vault/by-hand.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use the vault without this site · Got It Twisted</title>
+<meta name="description" content="How to lock and release money with the vault contract directly from a block explorer, if this site is gone.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="vault.css">
+<style>
+ .byhand{max-width:760px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:28px 0 60px}
+ .byhand code{overflow-wrap:anywhere}
+ .byhand h1{font-size:clamp(2.6rem,7vw,4.6rem)}.byhand h2{margin-top:10px;font-size:1.8rem}
+ .byhand ol,.byhand ul{display:grid;gap:8px;padding-left:1.3em}
+ .byhand code,.byhand pre{font-family:var(--mono);font-size:.92rem}
+ .byhand pre{background:var(--kept-bg);padding:14px 16px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+ .byhand table{border-collapse:collapse;width:100%;font-size:.95rem}
+ .byhand th,.byhand td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+ .addr{font-family:var(--mono);word-break:break-all;background:var(--sun-bg);padding:2px 6px}
+ @media print{.bar,.skip,.noprint{display:none!important}body{background:#fff}.byhand{padding:0}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the instructions</a>
+<div class="wrap">
+ <header class="bar"><a class="name" href="../"><img src="../assets/wordmark.svg" width="330" height="44" alt="Got It Twisted"></a>
+  <nav class="nav" aria-label="Site"><a href="../">Lock the casinos</a><a href="../vault/">Lock the money</a><a href="../records/">The records</a><a href="../chemical/">The chemistry</a></nav></header>
+</div>
+<main id="main" class="wrap byhand">
+ <h1>Use the vault without this site</h1>
+ <p class="lead">This site is only a convenience. The lock lives in a contract on the network, and the contract keeps working if this site disappears. Print this page or save it. With a wallet and a block explorer, you can do everything below.</p>
+
+ <section class="card">
+  <h2>The contract</h2>
+  <p>The vault has the same address on every network where it has been deployed:</p>
+  <p><span class="addr">0x73390271Cb8Ad179cB75e3891007A1627CFfbb9e</span></p>
+  <p class="small">Before you trust any address, including this one, open it on the block explorer for your network. Check that the contract is there and that its source code is published there and matches <a href="TwistedVault.sol">TwistedVault.sol</a>. If nothing is at that address on your network, the vault is not on that network. Anyone can put it there with the deploy script in the source, and it lands at the same address.</p>
+ </section>
+
+ <section>
+  <h2>Numbers the contract expects</h2>
+  <ul>
+   <li><b>Amounts</b> are in the token's smallest unit. A token with 6 decimals (USDT and USDC on most networks) needs 1 dollar written as <code>1000000</code>. A token with 18 decimals (USDT and USDC on BNB Chain) needs <code>1000000000000000000</code>. The explorer shows a token's decimals on its page.</li>
+   <li><b>Dates</b> are Unix time in seconds (UTC). The converter below works on this page without any network connection.</li>
+   <li><b>The network's own coin</b> (ETH, BNB, POL) is written as token <code>0x0000000000000000000000000000000000000000</code>. You also send the same amount as the transaction's value.</li>
+  </ul>
+  <div class="card noprint" id="conv">
+   <label for="cd">Date and time in UTC</label>
+   <div class="row"><input type="datetime-local" id="cd" aria-describedby="cout"> <output id="cout" aria-live="polite"></output></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Lock money</h2>
+  <ol>
+   <li><b>Token only:</b> on the token's page, choose "Write contract" and connect your wallet. Call <code>approve(spender, amount)</code> with <code>spender</code> = the vault address and <code>amount</code> = exactly what you will lock.</li>
+   <li>On the vault's page, choose "Write contract" and connect your wallet. Call <code>lock(token, amount, recipient, first, every, parts)</code>:
+    <table>
+     <tr><th>token</th><td>The token address, or the zero address for the network's own coin. For the coin, also put the amount in the "value" field.</td></tr>
+     <tr><th>amount</th><td>In the smallest unit, as above.</td></tr>
+     <tr><th>recipient</th><td>The address that gets it back. It can never be changed. Use a wallet you control, not an exchange deposit address.</td></tr>
+     <tr><th>first</th><td>Unix time of the first (or only) payout. It must be in the future.</td></tr>
+     <tr><th>every</th><td><code>0</code> for a lock that pays out all at once. For an allowance, the seconds between parts, at least <code>86400</code> (one day). One week is <code>604800</code>.</td></tr>
+     <tr><th>parts</th><td><code>1</code> for all at once, or the number of equal parts.</td></tr>
+    </table>
+   </li>
+   <li>The last part must fall within 5 years (1,826 days) of the moment you lock. The contract refuses anything longer.</li>
+   <li>Your lock's number is in the transaction's <code>Locked</code> event, as <code>id</code>. Write it down along with the network.</li>
+  </ol>
+ </section>
+
+ <section>
+  <h2>Get it back when it is due</h2>
+  <ol>
+   <li>On the vault's page, choose "Write contract" and connect <b>any</b> wallet. It does not have to be yours.</li>
+   <li>Call <code>release(id)</code>. Everything due goes to the recipient fixed at the start, whoever presses it.</li>
+   <li>If it is not due yet, the call fails with <code>NotDue</code> and nothing moves. If a token's issuer has frozen the recipient or the vault, it fails with <code>TransferFailed</code>. The money stays in the lock, due, until the freeze is lifted.</li>
+  </ol>
+ </section>
+
+ <section>
+  <h2>Look a lock up</h2>
+  <table>
+   <tr><th>getLock(id)</th><td>Every detail: token, next due time, gap, recipient, parts left, who made it, when, amount left, amount paid.</td></tr>
+   <tr><th>releasable(id)</th><td>What <code>release(id)</code> would pay right now.</td></tr>
+   <tr><th>endsAt(id)</th><td>When the last part is due (Unix time).</td></tr>
+   <tr><th>locksBy(address, 0, 50)</th><td>Numbers of the locks an address made.</td></tr>
+   <tr><th>locksFor(address, 0, 50)</th><td>Numbers of the locks that pay an address.</td></tr>
+  </table>
+ </section>
+
+ <section>
+  <h2>The only other things the contract can do</h2>
+  <ul>
+   <li><code>addMoney(id, amount)</code>: anyone can add money to a lock while no part is due. It follows the same schedule and goes to the same recipient.</li>
+   <li><code>lengthen(id, newNext, addParts)</code>: only the address that made the lock, while no part is due. It can move the next payout later or add parts, but never past 5 years from the day it was made. Nothing makes a lock shorter.</li>
+  </ul>
+  <p>There is nothing else: no owner, no admin, no pause, no fee, no early exit. Nobody, including the people who wrote it, can move money anywhere except to the recipient, or before its date.</p>
+ </section>
+
+ <section class="warn card">
+  <h2>Look-alike pages and "recovery" scams</h2>
+  <p>Nobody can open a lock early, so anyone who offers to is lying. Never sign anything a stranger sends you, and never give anyone your recovery words.</p>
+ </section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Got It Twisted. All rights reserved. The app and add-on are GPL-3.0.</span><a href="https://www.gamblingtherapy.org/">Talk to someone, free</a><a href="../risks/">Risks</a><a href="../copyright/">Copyright</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></div></footer>
+<script>
+(function () {
+ var i = document.getElementById('cd'), o = document.getElementById('cout');
+ function show() { var v = i.value; if (!v) { o.textContent = ''; return; } var t = Date.parse(v + ':00Z'); o.textContent = isNaN(t) ? '' : 'Unix time: ' + Math.floor(t / 1000); }
+ i.addEventListener('input', show);
+})();
+</script>
+</body>
+</html>

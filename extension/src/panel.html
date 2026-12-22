@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Got It Twisted</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="grid">
+ <section class="night">
+  <p class="brand"><img src="wordmark-white.svg" alt="Got It Twisted" width="184" height="22"></p>
+  <h1 id="status">Close every casino at once.</h1>
+  <p id="detail" class="soft"></p>
+  <svg id="house" viewBox="0 0 248 234" role="img" aria-label="A house with one window lit for each day"></svg>
+
+  <p id="private" class="warn" hidden></p>
+  <p id="access" class="warn" hidden>Gambling sites are still blocked, but the browser shows its own error page in place of the calm page with the timer, because the extension may not use all sites. <button id="grant" class="link light" type="button">Allow it</button></p>
+
+  <form id="choose">
+   <p id="periodLabel" class="label">Keep me blocked for</p>
+   <div id="periods">
+    <label class="pill good"><input type="radio" name="p" value="-1"><span><b>For good</b> <i class="tag">Recommended</i></span></label>
+    <div class="row">
+     <label class="pill"><input type="radio" name="p" value="7"><span>1 week</span></label>
+     <label class="pill"><input type="radio" name="p" value="30" checked><span>1 month</span></label>
+     <label class="pill"><input type="radio" name="p" value="182"><span>6 months</span></label>
+     <label class="pill"><input type="radio" name="p" value="365"><span>1 year</span></label>
+    </div>
+   </div>
+   <div class="checkrow">
+    <label class="check"><input type="checkbox" id="predictions"> Also block prediction markets</label>
+    <button id="predInfo" class="info" type="button" aria-expanded="false" aria-controls="predHelp" aria-label="What are prediction markets?">?</button>
+   </div>
+   <p id="predHelp" class="note" hidden>Sites where you bet on real events, like elections, sports or prices. Tick this to also close Polymarket, Kalshi, PredictIt, Manifold and Limitless. Once it's on, it stays on until your block ends.</p>
+   <button id="blockBtn" class="main" type="submit">Block gambling sites</button>
+  </form>
+
+  <div id="confirm" class="confirm" hidden role="alertdialog" aria-labelledby="confirmText" aria-describedby="confirmMore">
+   <p id="confirmText" class="strong"></p>
+   <p id="confirmMore" class="soft"></p>
+   <div class="buttons"><button id="yes" class="main small" type="button">OK</button><button id="no" class="ghost" type="button">Cancel</button></div>
+  </div>
+  <p id="done" class="soft" role="status"></p>
+  <button id="remove" class="link light" type="button" hidden>Remove the block</button>
+
+  <p class="soft small limitline">This block covers this browser only. It can be switched off or removed in the browser's add-on settings in seconds. <a href="#limits">What it can't do</a></p>
+ </section>
+
+ <section class="day">
+  <h2>Put the bet somewhere better</h2>
+  <label class="field">I was about to bet <input id="amount" value="20" maxlength="7" inputmode="decimal" aria-label="Amount you were about to bet"></label>
+  <ul id="ideas" class="ideas"></ul>
+  <div class="wait"><button id="wait" class="give" type="button">Wait 20 minutes</button><p id="waitText">Most urges pass if you give them time.</p></div>
+  <p><a href="https://gotittwisted.com/#money" target="_blank" rel="noopener">More ideas for the money</a></p>
+  <div class="card">
+   <p id="kept" class="kept"></p>
+   <label class="field">In a usual week I gambled <input id="weekly" maxlength="7" inputmode="decimal" aria-label="Amount gambled in a usual week"></label>
+  </div>
+  <p>Need to talk? <a href="https://www.gamblingtherapy.org/" target="_blank" rel="noopener">Free help in any country</a></p>
+ </section>
+
+ <section class="limits" id="limits">
+  <h2>What this block can't do</h2>
+  <ul>
+   <li>It covers this browser only. Other browsers, other browser profiles, other computers and your phone are not blocked.</li>
+   <li>Anyone at this computer can switch it off or remove it in the browser's add-on settings, in seconds. The extension can't stop that, and doesn't try.</li>
+   <li id="privateLimit">Private windows are blocked only if you allow the extension in them.</li>
+   <li>Moving the computer's clock forward can end a timed block early. "For good" never ends.</li>
+  </ul>
+  <p>On Windows, the free <a href="https://gotittwisted.com/" target="_blank" rel="noopener">Got It Twisted app</a> blocks every browser on the computer and is much harder to undo.</p>
+  <p class="soft small">This extension has no account and no ads. It sends nothing anywhere: your dates and amounts stay in this browser.</p>
+ </section>
+</main>
+<script src="block.js"></script>
+<script src="ui.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

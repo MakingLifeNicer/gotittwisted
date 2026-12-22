@@ -3,7 +3,7 @@
 .top{padding:36px 0 0}
 .lead{font-size:1.2rem;line-height:1.5;max-width:40em;margin:18px 0 26px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;align-items:start}
-.two h1{font-size:clamp(2.8rem,6.4vw,5rem)}
+.two h1{font-size:clamp(2.4rem,5vw,3.9rem)}
 .stack{display:grid;gap:12px}.stack .btn{justify-self:start}#wallets .btn{justify-self:stretch}
 .card h2{margin-bottom:12px}
 .h2s{font-size:1.6rem;margin:34px 0 10px}
@@ -19,7 +19,7 @@ textarea{resize:vertical}
 #signin [role=status],#signin .small{margin-top:14px}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap}
 .days{background:var(--ink);color:#fff;padding:clamp(24px,5vw,56px);margin:22px 0 64px}
-.count{font:400 clamp(4.2rem,17vw,12rem)/.9 var(--display);font-stretch:130%;text-transform:uppercase}
+.count{font:800 clamp(3.6rem,13vw,9rem)/1 var(--display);letter-spacing:-.04em}
 .days .lead{margin:14px 0 26px}.days .small{color:#c9c9d0;margin-top:16px}
 #house{display:flex;flex-wrap:wrap;gap:12px;align-items:center}#house input{width:auto;min-height:46px;padding:8px 12px;color:var(--ink)}
 .days .btn{background:#fff;color:var(--ink);border-color:#fff}.days .btn.alt{background:none;color:#fff}.days .btn:hover{background:var(--pink);color:var(--ink);border-color:var(--pink)}

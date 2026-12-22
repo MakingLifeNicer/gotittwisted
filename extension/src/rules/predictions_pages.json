@@ -1,0 +1,3 @@
+[
+{"id":1,"priority":2,"action":{"type":"redirect","redirect":{"extensionPath":"/blocked.html"}},"condition":{"requestDomains":["polymarket.com","polymarket.us","kalshi.com","predictit.org","manifold.markets","limitless.exchange"],"resourceTypes":["main_frame"]}}
+]

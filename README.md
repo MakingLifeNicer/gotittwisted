@@ -30,6 +30,10 @@ Used version 1.0.0, when it was called Give, Not Gamble? Open the new app once. 
 - Someone determined, with administrator rights, can undo it, even when it's set to "for good".
 - Some harmless sites about poker, betting or lotteries are blocked too. [Tell us](../../issues) about wrong ones.
 
+## In your browser instead
+
+Not on Windows? The [browser add-on](https://gotittwisted.com/addon/) blocks the same sites inside Chrome, Edge or Firefox. It's weaker, because anyone can switch it off in seconds. Its code is in [`extension/`](extension/).
+
 ## What it changes on your computer
 
 | Where | What |
@@ -74,8 +78,8 @@ The app is GPL-3.0. The site list is made from [HaGeZi's DNS blocklists](https:/
 
 © 2026 Got It Twisted.
 
-- **The Windows app** (`src/`, `data/`, `tests/`, `tools/`, `build.ps1` and `site/rules.js`) is free under the [GNU GPL, version 3](LICENSE). If you share a changed version, keep our copyright notice, say what you changed, and share your code under the same licence.
-- **The website** (the rest of `site/`) and the films are ours, all rights reserved. Please don't reuse the words, design, drawings or films without a written yes.
+- **The Windows app and the browser add-on** (`src/`, `extension/`, `data/`, `tests/`, `tools/`, `build.ps1` and `site/rules.js`) are free under the [GNU GPL, version 3](LICENSE). If you share a changed version, keep our copyright notice, say what you changed, and share your code under the same licence.
+- **The website and the money lock** (the rest of `site/`) and the films are ours, all rights reserved. Please don't reuse the words, design, drawings or films without a written yes.
 - **The name Got It Twisted and the ribbon logo** are our marks. No licence here covers them.
 
 The details are in [NOTICE.md](NOTICE.md) and on [gotittwisted.com/copyright](https://gotittwisted.com/copyright/).

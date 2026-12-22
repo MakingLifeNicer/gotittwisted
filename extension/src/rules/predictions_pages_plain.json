@@ -1,0 +1,3 @@
+[
+{"id":1,"priority":2,"action":{"type":"block"},"condition":{"requestDomains":["polymarket.com","polymarket.us","kalshi.com","predictit.org","manifold.markets","limitless.exchange"],"resourceTypes":["main_frame"]}}
+]

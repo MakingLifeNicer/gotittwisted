@@ -7,9 +7,9 @@
 <link rel="canonical" href="__SITE__/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Got It Twisted</title>
-<meta name="description" content="Lock the casinos with a free Windows app. See what one customer lost, from the regulator's own notices. No account, no fee.">
+<meta name="description" content="Two free tools for quitting gambling. Block casino sites on your computer, and lock money away until a day you choose.">
 <meta property="og:title" content="Got It Twisted">
-<meta property="og:description" content="Lock the casinos. Keep the money. Free, no account.">
+<meta property="og:description" content="Lock the casinos. Lock the money. Free, no account.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="__SITE__/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,23 +22,34 @@
 <noscript><style>.find form,.find .hint{display:none}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#doors">Skip to the two choices</a>
+<a class="skip" href="#doors">Skip to the two locks</a>
 <div class="wrap">
  <header class="bar"><a class="name" href="./"><img src="assets/wordmark.svg" width="330" height="44" alt="Got It Twisted"></a>
-  <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Lock the casinos</a><a href="records/">The records</a><a href="chemical/">The chemistry</a><a href="https://github.com/__REPO__">Source code</a></nav></header>
+  <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Lock the casinos</a><a href="vault/">Lock the money</a><a href="records/">The records</a><a href="chemical/">The chemistry</a></nav></header>
 </div>
 
-<header>
- <h1 class="poster"><span class="rib" data-lie="You're due">The era </span><span class="rib" data-lie="Feeling lucky?" data-back>of falling </span><span class="rib" data-lie="Big win">for it </span><span class="rib" data-lie="Last one" data-back>is over.</span></h1>
- <div class="under wrap"><p>Casinos sell it twisted. We pull it straight: what you really lose, who says so, and a free way to shut the door.</p>
-  <div class="get"><a class="btn" href="#d1">Lock the casinos</a><a class="btn alt" href="#d2">Keep the money</a></div></div>
-</header>
+<header class="wrap open"><h1>Lock the casinos. Lock the money.</h1>
+ <p class="lead">Got It Twisted is two free tools for quitting gambling. One stops casino and betting sites opening on your computer. The other keeps your money out of reach until a day you choose.</p></header>
 
-<div class="doors" id="doors">
- <section class="half casinos" aria-labelledby="d1">
-  <h2 id="d1">Lock the casinos</h2>
-  <p>A free Windows app. It closes gambling sites in your browsers for a week, a year or for good. Every day you keep the block, a window in your house lights up.</p>
-  <div class="find">
+<div class="wrap locks2" id="doors">
+ <section class="lk" aria-labelledby="d1">
+  <div><h2 id="d1">Lock the casinos</h2><p>Pick how long, press Block, and gambling sites stop opening in your browsers. A week, a year or for good.</p></div>
+  <div class="get"><a class="btn pc" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Download for Windows</a><a class="btn ph" href="https://betblocker.org/">Block this phone</a><button class="btn alt ph send" type="button">Send it to my computer</button><span class="small ph">Got It Twisted only runs on Windows so far. BetBlocker is a free charity app for iPhone and Android.</span><span class="small pc">Windows 10 and 11. No account, no ads. Not on Windows? <a href="addon/">Get the browser add-on</a>.</span></div>
+  <div class="pic"><img src="app.webp" width="1300" height="924" alt="The app on day 13. It says Blocked, and thirteen windows in a house are lit."></div>
+ </section>
+ <section class="lk funds" aria-labelledby="d2">
+  <div><h2 id="d2">Lock the money</h2><p>Pick an amount and a day. Until that day nobody can open the lock early, including us. Then it goes back to you.</p></div>
+  <div class="get"><a class="btn" href="vault/">See the money lock</a><span class="small">Built and in testing. It isn't open for real money yet. It works with a crypto wallet, and it's free.</span></div>
+  <div class="pic"><div class="slip" role="img" aria-label="An example lock. 200 USDC, locked, day 12 of 30. It comes back on Monday 1 March.">
+   <div class="row1"><span class="amt">200 USDC</span><span class="state">Locked</span></div>
+   <p class="due">Comes back Monday 1 March</p>
+   <div class="daysq"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <p>Day 12 of 30</p><p class="no">Can't be opened yet</p></div></div>
+ </section>
+</div>
+
+<section class="wrap ask"><div><h2>Is your casino on the list?</h2><p>Paste its address and see if the app closes it.</p></div>
+ <div class="find">
    <form id="f" action="#" novalidate><label for="site">Paste a casino link to check it</label>
     <div class="field"><input id="site" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="2048" placeholder="lucky-casino-77.com" aria-describedby="hint"><button class="btn" type="submit">Check</button></div></form>
    <p class="small hint" id="hint">Nothing you type leaves this page unless you press Report.</p>
@@ -88,21 +99,17 @@
    }
    f.addEventListener('submit',function(e){e.preventDefault();check()});
   })();
-  </script>
-  <div class="get"><a class="btn pc" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Download for Windows</a><a class="btn ph" href="https://betblocker.org/">Block this phone</a><button class="btn alt ph send" type="button">Send it to my computer</button><span class="small ph">Got It Twisted only runs on Windows so far. BetBlocker is a free charity app for iPhone and Android.</span><span class="small pc">Windows 10 and 11. No account, no ads, nothing to install.</span></div>
- </section>
+  </script></section>
 
- <section class="half funds" aria-labelledby="d2">
-  <h2 id="d2">Keep the money</h2>
-  <p>The bet you don't place is money you still have. Put it somewhere before the urge comes back.</p>
-  <ul class="facts">
-   <li><b>Pay what you owe.</b> Start with the debt that charges the most interest.</li>
-   <li><b>Give it to someone you trust.</b> Agree on a date. They keep it until then, whatever you say.</li>
-   <li><b>Ask your bank.</b> Many can block gambling payments, and some accounts need notice before money comes out.</li>
-  </ul>
-  <div class="get"><a class="btn" href="#money">See where it can go</a><a class="small" href="#burn">Feeling the burn right now?</a></div>
- </section>
-</div>
+<section class="wrap all" id="get" aria-labelledby="get-h"><h2 id="get-h">Everything you can use</h2>
+ <ul>
+  <li><b>Windows app</b><p>The strongest block. It covers Chrome, Edge, Brave, Vivaldi and Firefox at once.</p><a class="btn" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Download</a></li>
+  <li><b>Chrome and Edge add-on</b><p>The same list inside one browser, on Windows, Mac or Linux. Easier to remove than the app.</p><a class="btn alt" href="addon/">Get the add-on</a></li>
+  <li><b>Firefox add-on</b><p>The same add-on. Until Mozilla signs it, it only stays until you close Firefox.</p><a class="btn alt" href="addon/#firefox">Try it</a></li>
+  <li><b>Money lock</b><p>Money you'd gamble, put away until a date. Watch how it works and read the risks.</p><a class="btn alt" href="vault/">See it</a></li>
+  <li><b>20-minute timer</b><p>For the moment the urge hits. It's in the app and the add-on, and the steps are here too.</p><a class="btn alt" href="#burn">Use it now</a></li>
+  <li><b>iPhone, Android and Mac apps</b><p>Being tested. Until they're ready, <a href="https://betblocker.org/">BetBlocker</a> is a free charity app for phones.</p><span class="wait">Not ready yet</span></li>
+ </ul></section>
 
 <div class="wrap"><figure class="film"><div class="frame">
  <video id="film" autoplay muted loop playsinline preload="metadata" poster="demo.jpg" width="1920" height="1080" aria-label="Someone types a casino address. The page doesn't open. They reload, then try another one. It doesn't open either.">
@@ -114,12 +121,12 @@
  <div class="wrap never"><h2 id="never">You will never win.</h2>
   <p class="say">You might win a night. <b>You won't win the game.</b> The maths was finished before you sat down, and every pixel on that screen was put there to keep you in the chair until it's true.</p></div>
  <div><h3 class="wrap">What the screen says, and what it means</h3>
-  <ul class="lies">
-   <li><div class="rib" data-pull="scroll" data-lie="So close!" data-truth="You lost."><s>So close!</s> <b>You lost.</b></div><p class="wrap">"Almost" is the cruellest trick there is. It feels worse than a clean miss, and it makes you want to play more. Your brain treats it a little like a win. Your wallet doesn't.</p></li>
-   <li><div class="rib" data-pull="scroll" data-back data-lie="You win 0.40" data-truth="You lost 0.60"><s>You win 0.40</s> <b>You lost 0.60</b></div><p class="wrap"><strong>You bet 1.00.</strong>They took your money and played you a song about it. With the lights and music on, losing feels like winning.</p></li>
-   <li><div class="rib" data-pull="scroll" data-lie="One more" data-truth="That's dopamine"><s>One more</s> <b>That's dopamine</b></div><p class="wrap">It isn't the joy of winning. It's the chase. Not knowing is the hook, so they sell you not knowing, every few seconds, all night. <a href="chemical/">See the chemistry</a></p></li>
-   <li><div class="rib" data-pull="scroll" data-back data-lie="Free spins" data-truth="That's bait"><s>Free spins</s> <b>That's bait</b></div><p class="wrap">Nobody hands free money to someone they expect to lose to.</p></li>
-   <li><div class="rib" data-pull="scroll" data-lie="You're a VIP" data-truth="You're losing"><s>You're a VIP</s> <b>You're losing</b></div><p class="wrap"><strong>Enough to get a name.</strong>Nobody sends gifts to the people who beat them.</p></li></ul></div>
+  <ul class="lies wrap">
+   <li><p class="turn"><s>So close!</s> <span>You lost.</span></p><p>"Almost" is the cruellest trick there is. It feels worse than a clean miss, and it makes you want to play more. Your brain treats it a little like a win. Your wallet doesn't.</p></li>
+   <li><p class="turn"><s>You win 0.40</s> <span>You lost 0.60</span></p><p><strong>You bet 1.00.</strong>They took your money and played you a song about it. With the lights and music on, losing feels like winning.</p></li>
+   <li><p class="turn"><s>One more</s> <span>That's dopamine</span></p><p>It isn't the joy of winning. It's the chase. Not knowing is the hook, so they sell you not knowing, every few seconds, all night. <a href="chemical/">See the chemistry</a></p></li>
+   <li><p class="turn"><s>Free spins</s> <span>That's bait</span></p><p>Nobody hands free money to someone they expect to lose to.</p></li>
+   <li><p class="turn"><s>You're a VIP</s> <span>You're losing</span></p><p><strong>Enough to get a name.</strong>Nobody sends gifts to the people who beat them.</p></li></ul></div>
  <div class="wrap town"><h3>200 people sit down with $100 each</h3>
   <p class="say" style="margin:0">One window for each of them. When the money's gone, the light goes out.</p>
   <div id="panes" role="img" aria-label="200 windows, one for each player. Nearly all of them go dark."></div>
@@ -144,7 +151,7 @@
    <li><b>79%</b><p><strong>Of the money came from 10% of the accounts.</strong> That's from a study of <a href="https://natcen.ac.uk/our-research/research/patterns-of-play/">139,152 UK online accounts</a> at seven companies, 2018 to 2019.</p></li></ul></div>
  <div class="wrap end"><h3>It was never about your twenty. It's about your rent, your sleep, your health and your family's money.</h3>
   <p class="say" style="margin:0"><b>You're not weak.</b> You're one person against a building full of people who are paid to keep you there. So stop playing on their ground. Close the door, and keep the lights on at home.</p>
-  <div class="get"><a class="btn pc" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Lock the casinos</a><a class="btn ph" href="https://betblocker.org/">Block this phone</a><button class="btn alt ph send" type="button">Send it to my computer</button><a class="btn alt" href="#money">Keep the money</a></div>
+  <div class="get"><a class="btn pc" href="https://github.com/__REPO__/releases/latest/download/GotItTwisted.exe">Lock the casinos</a><a class="btn ph" href="https://betblocker.org/">Block this phone</a><button class="btn alt ph send" type="button">Send it to my computer</button><a class="btn alt" href="vault/">Lock the money</a></div>
   <p class="say" style="margin:0;font-size:1.1rem">Bad night? Losing money is not the end of you. <a href="https://www.gamblingtherapy.org/">Talk to someone free, in any country</a>. If you might hurt yourself, call your local emergency number or <a href="https://findahelpline.com/">find a helpline now</a>.</p>
   <small>Where this comes from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2658737/">near-misses and the brain</a> (Clark and others, 2009), <a href="https://uwaterloo.ca/news/what-does-winning-sound-you">losses dressed up as wins</a> (University of Waterloo), <a href="https://pubmed.ncbi.nlm.nih.gov/12649484/">dopamine and not knowing</a> (Fiorillo and others, 2003, in monkeys).</small></div>
 </section>
@@ -177,7 +184,7 @@
    <li><b>Pay off what you owe</b><span>Start with the debt that charges the most interest.</span></li>
    <li><b>Pay a bill early</b><span>Rent, power or phone. Next month gets easier.</span></li>
    <li><b>Give it to someone you trust</b><span>Agree on a date. They keep it until then, whatever you say.</span></li>
-   <li><b>Make it hard to reach</b><span>Ask your bank for an account where taking money out needs notice.</span></li>
+   <li><b>Lock it until a date</b><span>Ask your bank for an account where taking money out needs notice. Our <a href="vault/">money lock</a> isn't open yet.</span></li>
    <li><b>Keep a small emergency fund</b><span>One week of food and transport is a good first goal. Never lock this.</span></li>
    <li><b>Buy something you'll still have</b><span>Shoes, a repair, a tool for work.</span></li>
    <li><b>Spend it with people</b><span>Dinner, a trip to the sea, a present for your kid.</span></li>
@@ -193,7 +200,8 @@
   <ul class="money single">
    <li><b>It's free</b><span>You never have to pay to use it, keep it or get help with it.</span></li>
    <li><b>It never asks for your accounts</b><span>No passwords, bank details, or secret wallet words. Anyone who asks for those in our name is a scammer.</span></li>
-   <li><b>We don't recover lost money</b><span>Nobody from here will message you offering to win back what you lost.</span></li></ul>
+   <li><b>We don't recover lost money</b><span>Nobody from here will message you offering to win back what you lost.</span></li>
+   <li><b>Nobody can open a lock early</b><span>Not us, not anyone. Whoever offers to "unlock" your money for a fee is a thief.</span></li></ul>
   <p>Seen a fake? <a href="https://github.com/__REPO__/issues">Tell us here</a>.</p></section>
  <section class="read"><h2>Blocking is one step</h2>
   <p><a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> gives free support online, in any country. <a href="https://gamblersanonymous.org/">Gamblers Anonymous</a> has meetings in many places. <a href="https://betblocker.org/">BetBlocker</a> is a charity with free blockers for phones too. Many banks can also block gambling payments if you ask.</p></section>
@@ -201,17 +209,15 @@
 <section class="check" aria-labelledby="check-h"><div class="wrap">
  <h2 id="check-h">Don't trust us. Check us.</h2>
  <ul>
-  <li><b><a href="https://github.com/__REPO__">Read the code</a></b><span>All the app's code is public, and each release is built and tested in the open.</span></li>
+  <li><b><a href="https://github.com/__REPO__">Read the code</a></b><span>The app, the add-on and the money lock can all be read by anyone.</span></li>
   <li><b><a href="records/">Follow the sources</a></b><span>Every casino figure links to the regulator's own notice. The studies are linked too.</span></li>
   <li><b><a href="#limits">See what it can't do</a></b><span>We list the holes next to the promises.</span></li>
   <li><b><a href="#real">Know what we'll never ask</a></b><span>No passwords, no bank details, no secret wallet words, no payment.</span></li></ul>
- <div class="join"><div><h3>Work with us</h3><p>Casinos have whole buildings working on the other side. Build with us, check a number, or send a site we missed. You don't need to write code to help.</p></div>
+ <div class="join"><div><h3>Work with us</h3><p>Casinos have whole buildings working on the other side. Build with us, test the money lock, check a number, or send a site we missed. You don't need to write code to help.</p></div>
   <div class="get"><a class="btn" href="https://github.com/__REPO__/issues">Get in touch on GitHub</a></div></div>
 </div></section>
-<footer class="foot"><div class="wrap"><span>© 2026 Got It Twisted. All rights reserved. The app's code is GPL-3.0.</span><a href="https://github.com/__REPO__/issues">Report a missed or wrongly blocked site</a><a href="records/">The casino records</a><a href="copyright/">Copyright</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></div></footer>
+<footer class="foot"><div class="wrap"><span>© 2026 Got It Twisted. All rights reserved. The app and add-on are GPL-3.0.</span><a href="https://github.com/__REPO__/issues">Report a missed or wrongly blocked site</a><a href="records/">The casino records</a><a href="risks/">Risks</a><a href="copyright/">Copyright</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></div></footer>
 <script src="rules.js"></script>
-<script src="assets/letters.js"></script>
-<script src="assets/ribbon.js"></script>
 <script>
 (function(){
  var v=document.getElementById('film'),p=document.getElementById('hold');

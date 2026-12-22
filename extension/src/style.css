@@ -1,0 +1,81 @@
+/* Got It Twisted for browsers. Same look as the Windows app (src/Window.xaml).
+   Black and white is the truth; pink is only ever a warning. "Straight" is our own lettering,
+   drawn for this project: capitals, figures and a few signs, 100% (slim) to 300% (wide). */
+@font-face{font-family:"Straight";src:url(straight.woff2) format("woff2");font-stretch:100% 300%}
+:root{--night:#0b0b0d;--soft:#d0d0d6;--edge:#7c7c86;--mist:#ededf0;--quiet:#5e5e67;--pink:#ffe3ef;
+ --display:"Straight","Arial Narrow","Segoe UI",system-ui,sans-serif;
+ --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--night);font:14px/1.5 var(--body)}
+body.popup{width:420px;max-width:100vw}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+.night :focus-visible{outline-color:#fff}
+.night .warn :focus-visible{outline-color:var(--night)}
+h1,h2{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:44px;line-height:1;margin-top:10px}
+h1 span{display:block;white-space:nowrap;line-height:.86}
+h2{font-size:26px;line-height:1.1;font-stretch:115%}
+p{margin:0}
+.grid{display:grid;grid-template-columns:1fr}
+section{padding:24px 28px}
+.night{background:var(--night);color:#fff;display:flex;flex-direction:column;gap:14px}
+.night a{color:var(--soft)}
+.brand img{display:block;height:22px;width:auto}
+.soft{color:var(--soft)}
+.small{font-size:12.5px}
+.strong{font-weight:600;font-size:16px}
+#house{width:100%;max-width:200px;height:auto;align-self:flex-start;margin:4px 0}
+.label{font-weight:600}
+form{display:flex;flex-direction:column;gap:10px;margin:0}
+#periods{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{position:relative;cursor:pointer;color:var(--soft)}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--edge);padding:6px 12px}
+.pill.good span{font-size:15px}
+.pill input:checked+span{background:#fff;border-color:#fff;color:var(--night)}
+.pill input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.tag{font-style:normal;background:#fff;color:var(--night);padding:1px 8px;font-size:12px;font-weight:600}
+.pill input:checked+span .tag{background:var(--night);color:#fff}
+.checkrow{display:flex;align-items:center;gap:6px;margin-top:6px}
+.check{color:var(--soft);display:flex;align-items:center;gap:8px;cursor:pointer}
+.check input{width:16px;height:16px;accent-color:#fff}
+.info{width:22px;height:22px;border-radius:50%;border:1.2px solid var(--soft);background:transparent;color:var(--soft);font-weight:600;font-size:12px;cursor:help;padding:0}
+.info:hover,.info[aria-expanded=true]{background:#fff;border-color:#fff;color:var(--night)}
+.note{background:#fff;color:var(--night);padding:11px 14px}
+button{font:inherit;cursor:pointer}
+.main{background:#fff;color:var(--night);border:0;font-weight:700;font-size:16px;min-height:48px;padding:0 16px;margin-top:6px}
+.main:hover,.give:hover{opacity:.9}
+.main.small{font-size:14px;min-height:38px;margin:0}
+.ghost{background:transparent;border:2px solid var(--edge);color:#fff;min-height:38px;padding:0 14px}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--night);align-self:flex-start}
+.link.light{color:var(--soft)}
+.confirm{display:flex;flex-direction:column;gap:8px;border:2px solid var(--edge);padding:14px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.warn{background:var(--pink);color:var(--night);padding:10px 12px}
+.warn .link{color:var(--night)}
+.day{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+input[inputmode]{width:90px;height:36px;border:2px solid var(--night);border-radius:0;padding:5px 10px;font:inherit;color:var(--night)}
+input[inputmode]:focus{outline:2px solid var(--night);outline-offset:0}
+.ideas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ideas b{display:block;font-weight:600;font-size:15px}
+.ideas span{color:var(--quiet)}
+.wait{display:flex;align-items:center;gap:14px;margin-top:4px}
+.give{background:var(--night);color:#fff;border:0;min-height:38px;min-width:150px;padding:0 14px;font-weight:600}
+.card{background:var(--mist);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.kept{font-size:18px;font-weight:600}
+.limits{background:var(--mist);display:flex;flex-direction:column;gap:10px}
+.limits ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.limits .soft{color:var(--quiet)}
+.limits h2{font-size:18px}
+/* In a tab: the two halves side by side, as in the Windows window. */
+@media (min-width:880px){
+ body:not(.popup) .grid{grid-template-columns:430px 1fr;min-height:100vh}
+ body:not(.popup) section{padding:32px 36px}
+ body:not(.popup) .limits{grid-column:1/-1}
+ body:not(.popup) #house{max-width:248px}
+ body.page .grid{grid-template-columns:1fr 1fr}
+}
