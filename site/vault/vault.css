@@ -17,7 +17,7 @@ legend{font-weight:650;padding:0 8px 0 0}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .row label{min-width:9.5em;font-weight:500}
 input,select{font:inherit;font-size:1.05rem;padding:11px 13px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);min-height:48px;min-width:0;max-width:100%}
-#amount{width:11em}#every,#parts{width:6em}#custom,#toaddr{flex:1 1 22em}
+#amount{width:11em}#every,#parts{width:6em}#toaddr{flex:1 1 22em}
 .radios{display:flex;flex-wrap:wrap;gap:8px 22px}.radios label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .radios input{min-height:0;width:20px;height:20px;accent-color:var(--ink)}
 .choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -50,3 +50,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .lockfilm video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--ink)}.lockfilm h2{margin-bottom:14px}.lockfilm ol{display:grid;gap:12px;padding-left:1.3em}
 @media(max-width:760px){.lockfilm{grid-template-columns:minmax(0,1fr)}}
 .warn .small{color:var(--ink)}
+.radios input[type=checkbox]{flex:none}
+.mono{font-family:var(--mono);overflow-wrap:anywhere}
+.lock .act,.ask{display:grid;gap:10px;justify-items:start}.ask{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.ask .confirm{width:100%}
+#others>.locks{margin-top:12px}.lock input{flex:1 1 9em}

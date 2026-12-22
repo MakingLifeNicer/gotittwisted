@@ -6,8 +6,8 @@
 <meta name="copyright" content="© 2026 Got It Twisted">
 <link rel="canonical" href="__SITE__/vault/by-hand.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use the vault without this site · Got It Twisted</title>
-<meta name="description" content="How to lock and release money with the vault contract directly from a block explorer, if this site is gone.">
+<title>Use the lock without this site · Got It Twisted</title>
+<meta name="description" content="How to make a lock and take the money out with no website, if this site is gone.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../assets/icon.png">
@@ -30,26 +30,55 @@
 <a class="skip" href="#main">Skip to the instructions</a>
 <div class="wrap">
  <header class="bar"><a class="name" href="../"><img src="../assets/wordmark.svg" width="330" height="44" alt="Got It Twisted"></a>
-  <nav class="nav" aria-label="Site"><a href="../">Lock the casinos</a><a href="../vault/">Lock the money</a><a href="../records/">The records</a><a href="../chemical/">The chemistry</a></nav></header>
+  <nav class="nav" aria-label="Site"><a href="../">Lock the casinos</a><a href="../vault/">Lock the money</a><a href="../program/">Stay stopped</a><a href="../records/">The records</a><a href="../chemical/">The chemistry</a></nav></header>
 </div>
 <main id="main" class="wrap byhand">
- <h1>Use the vault without this site</h1>
- <p class="lead">This site is only a convenience. The lock lives in a contract on the network, and the contract keeps working if this site disappears. Print this page or save it. With a wallet and a block explorer, you can do everything below.</p>
+ <h1>Use the lock without this site</h1>
+ <p class="lead">This site is only a convenience. Your lock is a contract on the network, and it keeps working if this site disappears. Print this page or save it.</p>
 
  <section class="card">
-  <h2>The contract</h2>
-  <p>The vault has the same address on every network where it has been deployed:</p>
-  <p><span class="addr">0x73390271Cb8Ad179cB75e3891007A1627CFfbb9e</span></p>
-  <p class="small">Before you trust any address, including this one, open it on the block explorer for your network. Check that the contract is there and that its source code is published there and matches <a href="TwistedVault.sol">TwistedVault.sol</a>. If nothing is at that address on your network, the vault is not on that network. Anyone can put it there with the deploy script in the source, and it lands at the same address.</p>
+  <h2>Take the money out when it's due</h2>
+  <p>You need your lock's address. It's on your receipt.</p>
+  <ol>
+   <li>In any wallet that can send "data" (some call it "hex data"), on the lock's network, start a transaction <b>to the lock's address</b> with an amount of <b>0</b>.</li>
+   <li>As data, for the network's own coin (ETH, BNB, POL), paste:<pre>0x191655870000000000000000000000000000000000000000000000000000000000000000</pre></li>
+   <li>For a token, put the token's address in place of the last 40 zeros, without its 0x. Your receipt has the finished line.</li>
+   <li>Send it. Everything that is due goes to the person the lock pays, whoever sends this. If it isn't due yet, it fails and nothing moves.</li>
+  </ol>
+  <p class="small">If the lock's code is published on a block explorer, you can do the same there: "Write contract", then <code>release</code> with the token's address, or <code>0x0000000000000000000000000000000000000000</code> for the network's own coin.</p>
  </section>
 
  <section>
-  <h2>Numbers the contract expects</h2>
-  <ul>
-   <li><b>Amounts</b> are in the token's smallest unit. A token with 6 decimals (USDT and USDC on most networks) needs 1 dollar written as <code>1000000</code>. A token with 18 decimals (USDT and USDC on BNB Chain) needs <code>1000000000000000000</code>. The explorer shows a token's decimals on its page.</li>
-   <li><b>Dates</b> are Unix time in seconds (UTC). The converter below works on this page without any network connection.</li>
-   <li><b>The network's own coin</b> (ETH, BNB, POL) is written as token <code>0x0000000000000000000000000000000000000000</code>. You also send the same amount as the transaction's value.</li>
-  </ul>
+  <h2>Look at a lock</h2>
+  <p>On a block explorer, open the lock's address. The coins it holds are shown there. If its code is published, "Read contract" shows:</p>
+  <table>
+   <tr><th>to</th><td>Who it pays. This can never change.</td></tr>
+   <tr><th>asset</th><td>Which coin its payments are in. All zeros means the network's own coin.</td></tr>
+   <tr><th>next</th><td>When the next payment is due, in Unix time.</td></tr>
+   <tr><th>partsLeft, every</th><td>How many payments are left, and the seconds between them.</td></tr>
+   <tr><th>ends</th><td>When the last one is due.</td></tr>
+   <tr><th>latest</th><td>The latest moment it could ever be moved to: 1,826 days after it was made.</td></tr>
+  </table>
+ </section>
+
+ <section>
+  <h2>Make a lock</h2>
+  <p>Locks are made by one contract, the lock maker. It never holds money. It has the same address on every network where someone has put it:</p>
+  <p><span class="addr">0x554D3d06184521086Bf66B6bd1E5B9F897ecad2B</span></p>
+  <p class="small">Before you trust any address, this one included, open it on the block explorer for your network. Check that its code is published there and matches <a href="TwistedLock.sol">TwistedLock.sol</a>. If nothing is there, the lock isn't on that network.</p>
+  <ol>
+   <li>On its page choose "Write contract", connect your wallet and call <code>make</code>:
+    <table>
+     <tr><th>to</th><td>Who gets the money back. It can never be changed. Use a wallet you control, not an exchange address.</td></tr>
+     <tr><th>asset</th><td>The token's address, or all zeros for the network's own coin. For the coin, put the amount in the "value" field of this call.</td></tr>
+     <tr><th>first</th><td>Unix time of the first or only payment. <b>Check it twice:</b> a date in the past gives a lock that is open at once.</td></tr>
+     <tr><th>every</th><td><code>0</code> to get it all at once. For an allowance, the seconds between parts: at least <code>86400</code>, one day. A week is <code>604800</code>.</td></tr>
+     <tr><th>parts</th><td><code>1</code> for all at once, or the number of parts.</td></tr>
+     <tr><th>number</th><td>Any number you haven't used before with the same terms, like <code>1</code>.</td></tr>
+    </table></li>
+   <li>The new lock's address is in the transaction's <code>Made</code> event. Write it down, with the network.</li>
+   <li><b>Token only:</b> send the token to the lock's address, as you'd send it to a person. There is nothing to approve.</li>
+  </ol>
   <div class="card noprint" id="conv">
    <label for="cd">Date and time in UTC</label>
    <div class="row"><input type="datetime-local" id="cd" aria-describedby="cout"> <output id="cout" aria-live="polite"></output></div>
@@ -57,51 +86,12 @@
  </section>
 
  <section>
-  <h2>Lock money</h2>
-  <ol>
-   <li><b>Token only:</b> on the token's page, choose "Write contract" and connect your wallet. Call <code>approve(spender, amount)</code> with <code>spender</code> = the vault address and <code>amount</code> = exactly what you will lock.</li>
-   <li>On the vault's page, choose "Write contract" and connect your wallet. Call <code>lock(token, amount, recipient, first, every, parts)</code>:
-    <table>
-     <tr><th>token</th><td>The token address, or the zero address for the network's own coin. For the coin, also put the amount in the "value" field.</td></tr>
-     <tr><th>amount</th><td>In the smallest unit, as above.</td></tr>
-     <tr><th>recipient</th><td>The address that gets it back. It can never be changed. Use a wallet you control, not an exchange deposit address.</td></tr>
-     <tr><th>first</th><td>Unix time of the first (or only) payout. It must be in the future.</td></tr>
-     <tr><th>every</th><td><code>0</code> for a lock that pays out all at once. For an allowance, the seconds between parts, at least <code>86400</code> (one day). One week is <code>604800</code>.</td></tr>
-     <tr><th>parts</th><td><code>1</code> for all at once, or the number of equal parts.</td></tr>
-    </table>
-   </li>
-   <li>The last part must fall within 5 years (1,826 days) of the moment you lock. The contract refuses anything longer.</li>
-   <li>Your lock's number is in the transaction's <code>Locked</code> event, as <code>id</code>. Write it down along with the network.</li>
-  </ol>
- </section>
-
- <section>
-  <h2>Get it back when it is due</h2>
-  <ol>
-   <li>On the vault's page, choose "Write contract" and connect <b>any</b> wallet. It does not have to be yours.</li>
-   <li>Call <code>release(id)</code>. Everything due goes to the recipient fixed at the start, whoever presses it.</li>
-   <li>If it is not due yet, the call fails with <code>NotDue</code> and nothing moves. If a token's issuer has frozen the recipient or the vault, it fails with <code>TransferFailed</code>. The money stays in the lock, due, until the freeze is lifted.</li>
-  </ol>
- </section>
-
- <section>
-  <h2>Look a lock up</h2>
-  <table>
-   <tr><th>getLock(id)</th><td>Every detail: token, next due time, gap, recipient, parts left, who made it, when, amount left, amount paid.</td></tr>
-   <tr><th>releasable(id)</th><td>What <code>release(id)</code> would pay right now.</td></tr>
-   <tr><th>endsAt(id)</th><td>When the last part is due (Unix time).</td></tr>
-   <tr><th>locksBy(address, 0, 50)</th><td>Numbers of the locks an address made.</td></tr>
-   <tr><th>locksFor(address, 0, 50)</th><td>Numbers of the locks that pay an address.</td></tr>
-  </table>
- </section>
-
- <section>
-  <h2>The only other things the contract can do</h2>
+  <h2>The only other things a lock can do</h2>
   <ul>
-   <li><code>addMoney(id, amount)</code>: anyone can add money to a lock while no part is due. It follows the same schedule and goes to the same recipient.</li>
-   <li><code>lengthen(id, newNext, addParts)</code>: only the address that made the lock, while no part is due. It can move the next payout later or add parts, but never past 5 years from the day it was made. Nothing makes a lock shorter.</li>
+   <li><b>Take more money.</b> Anything sent to its address follows the same dates and goes to the same person. Another coin sent there by mistake can be released after the last date.</li>
+   <li><b><code>delay(newNext)</code>:</b> only the person it pays, and only to later. Nothing makes a lock shorter.</li>
   </ul>
-  <p>There is nothing else: no owner, no admin, no pause, no fee, no early exit. Nobody, including the people who wrote it, can move money anywhere except to the recipient, or before its date.</p>
+  <p>There is nothing else: no owner, no pause, no fee, no early exit.</p>
  </section>
 
  <section class="warn card">
